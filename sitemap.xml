@@ -2,35 +2,35 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://mjkong76.github.io/harubi-site/ko/</loc>
+    <loc>https://easyharubi.github.io/ko/</loc>
     <lastmod>2026-08-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://mjkong76.github.io/harubi-site/ko/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mjkong76.github.io/harubi-site/en/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://mjkong76.github.io/harubi-site/de/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mjkong76.github.io/harubi-site/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/"/>
   </url>
   <url>
-    <loc>https://mjkong76.github.io/harubi-site/en/</loc>
+    <loc>https://easyharubi.github.io/en/</loc>
     <lastmod>2026-08-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://mjkong76.github.io/harubi-site/ko/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mjkong76.github.io/harubi-site/en/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://mjkong76.github.io/harubi-site/de/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mjkong76.github.io/harubi-site/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/"/>
   </url>
   <url>
-    <loc>https://mjkong76.github.io/harubi-site/de/</loc>
+    <loc>https://easyharubi.github.io/de/</loc>
     <lastmod>2026-08-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://mjkong76.github.io/harubi-site/ko/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mjkong76.github.io/harubi-site/en/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://mjkong76.github.io/harubi-site/de/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mjkong76.github.io/harubi-site/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/"/>
   </url>
   <url>
-    <loc>https://mjkong76.github.io/harubi-site/</loc>
+    <loc>https://easyharubi.github.io/</loc>
     <lastmod>2026-08-04</lastmod>
   </url>
   <url>
-    <loc>https://mjkong76.github.io/harubi-site/support.html</loc>
+    <loc>https://easyharubi.github.io/support.html</loc>
     <lastmod>2026-08-04</lastmod>
   </url>
 </urlset>
