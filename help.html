@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하루비 가계부 도움말 · Harubi Help · ハルビ家計簿 ヘルプ</title>
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://mjkong76.github.io/harubi-site/help.html">
+<style>
+  /* Layout: harubi-site 랜딩과 같은 한 줄 기둥(760px) + 질문 목록, 펼치면 사례 카드 */
+  :root {
+    --bg: #ffffff; --fg: #1c1c1e; --muted: #6b6b72; --line: #e4e4ea;
+    --card: #f7f7f9; --accent: #4f46e5; --accent-ink: #ffffff; --mark: #eeecff;
+    --ok: #0f7b4a; --ok-bg: #e7f6ee; --warn: #9a5b00; --warn-bg: #fff3df;
+    --note-bg: #fffbe6; --note-line: #f0e2a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111114; --fg: #ececef; --muted: #9a9aa2; --line: #2b2b32;
+      --card: #191920; --accent: #7c8cff; --accent-ink: #101015; --mark: #23233a;
+      --ok: #5fd39a; --ok-bg: #16281f; --warn: #f0b45a; --warn-bg: #2c2214;
+      --note-bg: #26230f; --note-line: #4a4320; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111114; --fg: #ececef; --muted: #9a9aa2; --line: #2b2b32;
+    --card: #191920; --accent: #7c8cff; --accent-ink: #101015; --mark: #23233a;
+    --ok: #5fd39a; --ok-bg: #16281f; --warn: #f0b45a; --warn-bg: #2c2214;
+    --note-bg: #26230f; --note-line: #4a4320; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+    color: var(--fg); background: var(--bg); word-break: keep-all; overflow-wrap: anywhere;
+  }
+  [lang="de"], [lang="en"] { word-break: normal; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  [lang="ja"] { word-break: normal; line-break: strict; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; }
+  .wrap {
+    max-width: 760px; margin: 0 auto;
+    padding-block: 24px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  nav { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  nav .brand { color: var(--fg); font-weight: 700; }
+  nav .langs { margin-left: auto; }
+  nav .langs strong { color: var(--fg); }
+  a { color: var(--accent); }
+  h1 { font-size: 30px; line-height: 1.3; margin: 24px 0 8px; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: 13px; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin: 32px 0 8px; }
+  .lede { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .lede a { white-space: nowrap; }
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--card);
+  }
+  .search svg { flex: none; color: var(--muted); }
+  .search input { border: 0; background: transparent; font: inherit; color: var(--fg); flex: 1; min-width: 0; outline: none; }
+  .search input::placeholder { color: var(--muted); }
+  .search:focus-within { border-color: var(--accent); }
+  .empty { color: var(--muted); padding: 14px 4px; margin: 0; }
+
+  /* 질문 접힘 (1층) */
+  details.case { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+  .grp h2 + details.case { border-top: 1px solid var(--line); }
+  details.case > summary {
+    list-style: none; cursor: pointer; padding: 12px 4px; min-height: 48px;
+    display: flex; gap: 12px; align-items: center;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  summary .q { font-weight: 600; flex: 1; min-width: 0; }
+  summary .tag { font-size: 12px; color: var(--muted); text-align: right; max-width: 42%; }
+  details.case > summary::after {
+    content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 4px 0;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); transition: transform .15s ease;
+  }
+  details.case[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+  .ans { padding: 0 4px 20px; }
+  .ans p { margin: 0 0 12px; }
+  .ans ul { margin: 0 0 12px; padding-left: 20px; }
+  .ans li { margin: 4px 0; }
+
+  /* 조건 접힘 (2층 · 한 단계 안쪽, 가벼운 무게) */
+  details.sub { margin: 8px 0 12px; border-left: 3px solid var(--line); padding-left: 12px; }
+  details.sub > summary {
+    list-style: none; cursor: pointer; color: var(--accent); font-weight: 500; font-size: 15px;
+    padding: 8px 0; min-height: 44px; display: flex; gap: 8px; align-items: center;
+  }
+  details.sub > summary::before { content: "▸"; flex: none; transition: transform .15s ease; }
+  details.sub[open] > summary::before { transform: rotate(90deg); }
+  details.sub[open] { border-left-color: var(--accent); }
+  .subbody { padding: 2px 0 4px; }
+
+  .exlbl { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  .ledger {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    padding: 12px 14px; margin: 0 0 14px; font-size: 15px;
+  }
+  .ledger .row { display: flex; justify-content: space-between; gap: 12px; }
+  .ledger .row + .row { margin-top: 4px; }
+  .ledger .k { color: var(--muted); flex: none; }
+  .ledger .v { text-align: right; min-width: 0; }
+  .ledger .amt { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .ledger.one .row { flex-wrap: wrap; }
+  .ledger.one .k { flex: 1 1 auto; color: var(--fg); }
+  .exs { background: var(--card); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  .exs .exlbl { display: inline; margin-right: 4px; }
+
+  .steps-lbl { font-weight: 600; margin: 4px 0 6px; }
+  .steps { display: grid; gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; margin: 0; }
+  .steps b.n {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+    font-size: 13px; display: grid; place-items: center; margin-top: 1px;
+  }
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 4px 0 12px; }
+  .opt { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .opt h3 { font-size: 15px; margin: 0 0 6px; line-height: 1.5; }
+  .opt p { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  .opt p:last-child { margin-bottom: 0; }
+  .note { font-size: 14px; background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 10px; padding: 10px 12px; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  .ask { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .ask h3 { font-size: 18px; margin: 0 0 8px; }
+  .ask ul { margin: 0; padding-left: 20px; }
+  .ask li { margin: 6px 0; }
+  .ask .mail { display: block; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) { details[open] > .ans { animation: fade .18s ease-out; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .cur { font-size: 14px; color: var(--muted); background: var(--card); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; }
+  .ask.hit { border-top-color: var(--accent); }
+  @keyframes fade { from { opacity: .4; } to { opacity: 1; } }
+  @media (max-width: 420px) { h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- ================================================================ ko -->
+  <div class="L" data-l="ko" lang="ko">
+  <nav>
+    <span class="brand">하루비 가계부</span>
+    <span class="langs"><strong>한국어</strong> · <a href="?lang=en" data-setlang="en">English</a> · <a href="?lang=de" data-setlang="de">Deutsch</a> · <a href="?lang=ja" data-setlang="ja">日本語</a></span>
+  </nav>
+
+  <h1>이럴 땐 이렇게 적어요</h1>
+  <p class="lede">하루비 가계부 앱에서 헷갈리기 쉬운 돈을 어떻게 적는지 모았어요. <a href="https://apps.apple.com/app/id6790001483">App Store에서 보기</a></p>
+
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="q" type="search" placeholder="예: 월급, 카드값, 할부" aria-label="예: 월급, 카드값, 할부">
+  </label>
+  <p class="empty" hidden>맞는 사례가 없어요. 낱말을 줄여 찾아보거나 <a href="mailto:easyharubi@gmail.com">메일로 물어보기</a></p>
+
+  <section class="grp">
+  <h2>돈이 들어왔어요</h2>
+
+  <details class="case" data-case="salary" data-s="월급 급여 월급날 상여 보너스 수입 들어온 돈">
+    <summary><span class="q">월급이 들어왔어요</span><span class="tag">수입</span></summary>
+    <div class="ans">
+      <p>수입으로 적어요. 분류는 처음부터 있는 「급여」를 고르면 돼요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">수입</span></div>
+        <div class="row"><span class="k">분류</span><span class="v">급여</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">2,500,000원</span></div>
+      </div>
+      <ul>
+        <li>매달 같은 날 들어온다면 「설정」 탭의 「정기 수입·지출」에 한 번 등록해 두세요. 그날이 되면, 그 뒤 앱을 열 때 그 날짜로 적혀요.</li>
+        <li>이때 「주말이면 다음 영업일로」는 꺼 둔 채로 두세요. 켜면 주말에 들어온 월급이 다음 월요일로 적혀요.</li>
+        <li>하루비의 한 달은 1일부터 말일까지예요. 25일에 받은 월급은 그 달 수입이에요. 월급날부터 다음 월급날까지를 한 달로 보는 설정은 없어요.</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>돈을 보내거나 옮겼어요</h2>
+
+  <details class="case" data-case="family" data-s="용돈 생활비 부모님 자녀 가족 송금 계좌이체 모임통장 회비">
+    <summary><span class="q">가족에게 용돈·생활비를 보냈어요</span><span class="tag">지출</span></summary>
+    <div class="ans">
+      <p>지출로 적어요. 내 돈이 다른 사람에게 갔으니 쓴 돈이에요. 하루비의 <b>이체</b>는 내 통장끼리 옮길 때만 써요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">지출</span></div>
+        <div class="row"><span class="k">분류</span><span class="v">가족(직접 만든 지출 분류)</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">100,000원</span></div>
+      </div>
+      <ul>
+        <li>은행 앱에 「계좌이체」라고 나와도 하루비에서는 지출이에요.</li>
+        <li>처음부터 있는 「용돈」 분류는 받은 용돈을 적는 수입 분류라 지출에는 안 나와요. 보낸 돈만 따로 보고 싶다면 「설정」 탭의 「분류 관리」에서 지출 분류를 하나 만들어요.</li>
+      </ul>
+      <details class="sub">
+        <summary>모임통장에 보낸 회비라면</summary>
+        <div class="subbody"><ul>
+          <li>회비도 지출로 적어요. 다만 그 모임통장을 하루비에 등록해 두고 거기서 쓴 돈까지 적는다면, 그때는 이체로 적어요.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+
+  <details class="case" data-case="card-bill" data-s="카드값 카드 대금 결제일 출금 이중 두 번">
+    <summary><span class="q">카드값이 통장에서 빠져나갔어요</span><span class="tag">이체</span></summary>
+    <div class="ans">
+      <p>카드로 산 것을 하나하나 적고 있다면, 통장에서 카드값을 내는 이체로 적어요. 산 것을 이미 지출로 적었으니, 카드값까지 지출로 적으면 같은 돈이 두 번 세어져요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">이체</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">받는자산</span><span class="v">내 카드</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">640,000원</span></div>
+      </div>
+      <ul>
+        <li>그 카드를 아직 하루비에 등록하지 않았다면, 「자산」 탭 오른쪽 위 「+」를 눌러 이름을 적고 종류를 「카드」로 고른 뒤 「저장」하세요.</li>
+        <li>카드로 산 것은 안 적고 카드값만 적는다면, 카드값을 지출로 적어요. 이때는 한 번만 세어져요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" data-case="prepay" data-s="선결제 즉시결제 카드선결제 미리 결제일 전 선지급">
+    <summary><span class="q">카드값을 결제일 전에 미리 냈어요(선결제)</span><span class="tag">선지급</span></summary>
+    <div class="ans">
+      <p>카드로 산 것을 하나씩 적는다면, 미리 낸 돈은 통장에서 카드값을 내는 이체로 적어요. 카드값 일부든, 산 것 하나(예: 냉장고)의 금액 전부든 같아요.</p>
+      <p>새 거래에서 종류를 「이체」로 고르고, 자산은 돈이 나간 통장, 돈이 가는 곳(받는자산)은 갚는 카드로 골라요. 카드도 앱에서는 자산 목록에 있어요. 이체라 지출 합계는 그대로예요.</p>
+      <p class="exlbl">예) 카드값 300,000원 중 100,000원을 미리 냈다면: 낸 날짜로</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">이체</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">받는자산</span><span class="v">내 카드</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">100,000원</span></div>
+        <div class="row"><span class="k">결제일에 같은 이체로</span><span class="v amt">200,000원</span></div>
+      </div>
+      <ul>
+        <li>결제일에는 통장에서 실제로 빠진 금액만 적어요. 빠진 돈이 없으면 결제일 이체는 적지 않아요. 맞게 적었는지는 그 통장 잔액이 은행 앱 잔액과 같은지로 봐요.</li>
+        <li>이용 기간을 정해 둔 카드는 카드 화면 맨 위 금액이 그 기간에 쓴 금액이라, 미리 내도 줄지 않아요. 잘못 적은 게 아니에요.</li>
+        <li>카드값만 적는다면 미리 낸 금액을 낸 날짜의 지출로 적고, 결제일에는 나머지만 적어요.</li>
+      </ul>
+      <details class="sub">
+        <summary>카드로 산 것 하나의 금액 전부를 냈다면, 이체 대신 「선지급」으로도</summary>
+        <div class="subbody">
+          <ul>
+            <li>이체와 선지급은 둘 중 하나만 해요. 은행 사진에서 그 줄을 이체로 바꿔 넣은 것도 이체예요. 둘 다 하면 통장에서 두 번 빠져요.</li>
+            <li>그 카드 지출을 열어 편집 화면 아래쪽 「선지급」 줄에서 돈을 낸 통장을 고르고 「저장」을 눌러요. 앱에서는 선결제를 「선지급」이라고 불러요. 그러면 그 지출은 카드로 갚을 돈에서 빠지고, 지출 합계는 그대로예요.</li>
+          </ul>
+          <p class="exs"><span class="exlbl">예)</span> 냉장고 890,000원 지출을 열어 「선지급」에서 월급 통장 선택</p>
+          <ul>
+            <li>카드 화면 목록에서 그 지출이 안 보여도 지워진 게 아니에요. 고른 통장의 「입출금 내역」에 카드 이름과 함께 있어요. 다시 고치려면 거기서 그 줄을 누르면 돼요.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="sub">
+        <summary>은행 내역을 사진으로 불러와 적는다면</summary>
+        <div class="subbody"><ul>
+          <li>은행 내역의 「카드선결제」「즉시결제」 같은 줄은 지출로 들어와요. 카드값만 적는다면 그대로 추가하면 돼요.</li>
+          <li>카드로 산 것을 하나씩 적는다면 그대로 추가하면 같은 돈이 두 번 세어져요. 사진을 읽고 나온 목록에서 그 줄을 눌러 종류는 「이체」, 받는자산은 그 카드로 골라 「완료」, 목록 아래 「N건 추가」를 눌러요. 그 지출에 이미 「선지급」을 골랐다면 이 줄은 왼쪽 동그라미를 눌러 빼요.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+
+  <details class="case" data-case="savings" data-s="적금 저축 비상금 파킹통장 투자 증권 내 통장">
+    <summary><span class="q">적금·투자 통장으로 돈을 옮겼어요</span><span class="tag">이체</span></summary>
+    <div class="ans">
+      <p>이체로 적어요. 내 돈이 자리만 바꾼 거라 쓴 돈으로 셈하지 않고, 어떤 예산에도 들어가지 않아요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">이체</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">받는자산</span><span class="v">적금 통장</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">300,000원</span></div>
+      </div>
+      <ul>
+        <li>나중에 그 통장에서 돈을 쓰면 그때 지출로 적어요.</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>날짜가 달을 넘겼어요</h2>
+
+  <details class="case" data-case="recurring-weekend" data-s="정기 자동이체 주말 영업일 월요일 다음 달 1일 두 번">
+    <summary><span class="q">정기 지출이 다음 달 1일로 적혔어요</span><span class="tag">날짜</span></summary>
+    <div class="ans">
+      <p>「주말이면 다음 영업일로」를 켜 둔 정기 지출이라 그래요. 반복일이 토·일이면 다음 월요일로 적혀서 달을 넘기기도 해요.</p>
+      <p class="exs"><span class="exlbl">예)</span> 매월 말일에 나가는 정기 지출이라면, 2026년 5월 31일(일) 몫이 6월 1일(월)로 적혀요. 그래서 6월에는 5월 몫과 6월 몫 두 건이 보이고, 5월에는 없어요. 두 달을 합치면 맞아요.</p>
+      <ul>
+        <li>원래 날짜로 적히게 하려면 「설정」 탭의 「정기 수입·지출」에서 그 항목을 열고 「주말이면 다음 영업일로」를 끈 뒤 「저장」을 누르세요. 다음 번부터 원래 날짜로 적혀요.</li>
+        <li>이미 적힌 거래는 그대로예요. 옮기고 싶으면 그 거래를 열어 날짜를 고쳐요.</li>
+        <li>달마다 예산을 맞춰 보고 싶다면 <a href="#last-month">지난달 몫을 이번 달 1일에 냈어요</a> 사례의 두 방법을 쓰면 돼요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" data-case="last-month" data-s="지난달 월초 1일 늦게 보냄 말일 몫 두 번">
+    <summary><span class="q">지난달 몫을 이번 달 1일에 냈어요</span><span class="tag">날짜</span></summary>
+    <div class="ans">
+      <p>하루비는 돈이 나간 날짜로 달을 나눠요. 한 번만 늦었다면 그대로 두세요. 두 달을 합치면 맞아요.</p>
+      <p class="exs"><span class="exlbl">예)</span> 11월 몫을 12월 1일에 내고 12월 몫도 12월에 냈다면, 12월에는 두 건이 보이고 11월은 그만큼 적어 보여요.</p>
+      <details class="sub">
+        <summary>달마다 예산을 맞춰 보고 싶다면</summary>
+        <div class="subbody">
+          <div class="compare">
+            <div class="opt">
+              <h3>방법 1 · 날짜는 그대로 두고 12월 예산을 올리기</h3>
+              <p>12월 1일로 적어요. 그다음 「통계」 탭의 「예산」에서 12월로 넘기고 「예산설정」을 눌러, 그 분류 줄을 눌러 금액을 올린 뒤 「확인」을 눌러요.</p>
+              <p>다음 달에 지난달 예산을 그대로 가져오면 올린 금액도 같이 따라와요. 그때 다시 줄여 주세요.</p>
+            </div>
+            <div class="opt">
+              <h3>방법 2 · 날짜를 11월 30일로 바꾸기</h3>
+              <p>날짜를 11월 30일로 적고, 내용 칸에 「12/1에 냄」처럼 실제 날짜를 남겨요.</p>
+              <p>지금 잔액은 맞아요. 그 통장의 「입출금 내역」에서 11월 30일~12월 1일 줄의 「잔액」만 은행 내역과 달라 보여요.</p>
+            </div>
+          </div>
+          <p class="note">은행 내역을 사진으로 불러와 적는다면 방법 1을 쓰세요. 날짜를 바꾸면 불러올 때 같은 거래인 줄 몰라요.</p>
+          <p class="small">하루비에는 「몇 월 몫」을 따로 적는 칸이 없어요. 달은 날짜 하나로만 나뉘어요.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>나눠서 내요</h2>
+
+  <details class="case" data-case="installments" data-s="할부 무이자 회차 개월 수수료 이자 카드할부 할부수수료 할부이자">
+    <summary><span class="q">카드 할부로 샀어요</span><span class="tag">지출</span></summary>
+    <div class="ans">
+      <p>할부로 한 번만 적으면, 매달 그 달 몫만 지출로 들어가요. 산 달에 전액이 잡히지 않아요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger one">
+        <div class="row"><span class="k">1,200,000원 · 12개월</span><span class="v amt">→ 매달 100,000원씩 지출</span></div>
+      </div>
+      <p><b>준비:</b> 그 카드를 아직 하루비에 등록하지 않았다면, 「자산」 탭 오른쪽 위 「+」를 눌러 이름을 적고 종류를 「카드」로 고른 뒤 「저장」하세요. 할부는 카드로 적은 지출에만 걸 수 있어요.</p>
+      <p class="note">아이폰에서는 금액 아래 「확인」을 누르면 바로 저장돼요. 할부를 고르기 전에는 누르지 마세요.</p>
+      <p class="steps-lbl">적는 순서</p>
+      <ol class="steps">
+        <li><b class="n">1</b><span>새 거래에서 종류는 「지출」, 금액에 <b>할부 전체 금액</b>을 넣어요. 「확인」은 아직 누르지 않아요.</span></li>
+        <li><b class="n">2</b><span>「자산」에서 그 카드를 고르면 「할부」 줄이 나와요.</span></li>
+        <li><b class="n">3</b><span>「개월 수 정하기」를 눌러 개월 수를 고르고, 할부 화면의 「저장」을 눌러요.</span></li>
+        <li><b class="n">4</b><span>거래 화면의 「저장」을 눌러요(아이폰은 「확인」도 같아요). 이때 할부가 걸려요.</span></li>
+      </ol>
+      <ul>
+        <li>할부를 고르기 전에 「확인」을 눌러 할부 없이 저장됐다면, 그 거래를 지우고 1단계부터 다시 적어요.</li>
+        <li>카드값까지 지출로 적으면 할부 몫이 한 번 더 세어져요. 카드값은 <a href="#card-bill">카드값이 통장에서 빠져나갔어요</a> 사례처럼 이체로 적어요.</li>
+      </ul>
+      <details class="sub">
+        <summary>이자·수수료가 붙는 할부라면</summary>
+        <div class="subbody"><ul>
+          <li>할부 화면에는 이자·수수료 칸이 없어요. 수수료를 전체 금액에 더해 걸면 돼요. 이때 달마다 금액이 카드 청구서와 조금 다를 수 있어요.</li>
+          <li>청구서와 달마다 똑같이 맞추고 싶다면, 원금으로만 걸고 수수료는 청구서를 보고 그 달 지출로 따로 적어요.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <div class="ask" data-s="백업 기기 변경 기기변경">
+    <h3>여기 없으면 물어보세요</h3>
+    <ul>
+      <li>어떤 돈이었는지(언제, 얼마쯤, 누구에게)와 어떻게 적어 봤는지를 메일로 보내 주세요. 계좌번호·카드번호는 적지 마세요.
+        <span class="mail">메일: <a href="mailto:easyharubi@gmail.com">easyharubi@gmail.com</a></span></li>
+      <li>앱에서는 「설정」 탭 「도움말」 묶음의 「개발자에게 건의하기」로도 보낼 수 있어요. 「답장 받을 메일」 칸을 채우면 답을 받을 수 있어요.</li>
+      <li>하루비가 처음이라면 <a href="https://apps.apple.com/app/id6790001483">App Store에서 보기</a></li>
+    </ul>
+  </div>
+
+  <footer>하루비 가계부 · <a href="mailto:easyharubi@gmail.com">지원(메일)</a> · <a href="https://mjkong76.github.io/harubi-site/">개인정보 처리방침</a></footer>
+  </div>
+
+  <!-- ================================================================ de -->
+  <div class="L" data-l="de" lang="de" hidden>
+  <nav>
+    <span class="brand">Harubi</span>
+    <span class="langs"><a href="?lang=ko" data-setlang="ko">한국어</a> · <a href="?lang=en" data-setlang="en">English</a> · <strong>Deutsch</strong> · <a href="?lang=ja" data-setlang="ja">日本語</a></span>
+  </nav>
+
+  <h1>So tragen Sie es ein</h1>
+  <p class="lede">Knifflige Fälle und wie Sie sie in der Haushaltsbuch-App Harubi eintragen. <a href="https://apps.apple.com/app/id6790001483">Im App Store ansehen</a></p>
+  <p class="cur">Die Beträge in den Beispielen sind in Euro. Zeigt Harubi Beträge in „원“ (koreanischer Won) an, öffnen Sie im Tab „Mehr“ „Hauptwährung“, tippen Sie auf „Ändern“ und wählen Sie Ihre Währung. Die eingegebenen Zahlen bleiben gleich, nur das Währungszeichen ändert sich.</p>
+
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="q" type="search" placeholder="z. B. Gehalt, Kreditkarte, Raten" aria-label="z. B. Gehalt, Kreditkarte, Raten">
+  </label>
+  <p class="empty" hidden>Kein passendes Beispiel. Versuchen Sie ein kürzeres Wort oder <a href="mailto:easyharubi@gmail.com">schreiben Sie uns eine E-Mail</a>.</p>
+
+  <section class="grp">
+  <h2>Geld ist eingegangen</h2>
+
+  <details class="case" data-case="salary" data-s="Gehalt Lohn Zahltag Einnahme Gehaltseingang">
+    <summary><span class="q">Mein Gehalt ist eingegangen</span><span class="tag">Einnahme</span></summary>
+    <div class="ans">
+      <p>Tragen Sie es als Einnahme ein. Als Kategorie passt die vorhandene „Gehalt“.</p>
+      <p class="exlbl">Beispiel:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Typ</span><span class="v">Einnahmen</span></div>
+        <div class="row"><span class="k">Kategorie</span><span class="v">Gehalt</span></div>
+        <div class="row"><span class="k">Vermögen</span><span class="v">Girokonto</span></div>
+        <div class="row"><span class="k">Betrag</span><span class="v amt">2.500,00 €</span></div>
+      </div>
+      <ul>
+        <li>Wenn das Gehalt jeden Monat am selben Tag eingeht, legen Sie es einmal im Tab „Mehr“ unter „Wiederkehrende Ein- und Ausgaben“ an. Sobald der Tag da ist, wird es beim nächsten Öffnen der App mit diesem Datum eingetragen.</li>
+        <li>Lassen Sie dabei „Wochenende auf den nächsten Werktag verschieben“ ausgeschaltet. Sonst wird ein Gehalt vom Wochenende erst am Montag danach eingetragen.</li>
+        <li>Ein Monat geht in Harubi vom 1. bis zum Monatsletzten. Ein Gehalt, das am 28. eingeht, zählt zu diesem Monat. Eine Einstellung „Monat beginnt am Zahltag“ gibt es nicht.</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>Geld geschickt oder umgebucht</h2>
+
+  <details class="case" data-case="family" data-s="Familie Taschengeld Eltern Kinder überweisen Geld schicken Gemeinschaftskonto">
+    <summary><span class="q">Ich habe Geld an die Familie geschickt</span><span class="tag">Ausgabe</span></summary>
+    <div class="ans">
+      <p>Tragen Sie es als Ausgabe ein. Das Geld ist jetzt bei jemand anderem – es ist ausgegeben. Der Typ „Überweisung“ in Harubi ist nur für Umbuchungen zwischen Ihren eigenen Konten.</p>
+      <p class="exlbl">Beispiel:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Typ</span><span class="v">Ausgaben</span></div>
+        <div class="row"><span class="k">Kategorie</span><span class="v">„Familie“ (selbst angelegt)</span></div>
+        <div class="row"><span class="k">Vermögen</span><span class="v">Girokonto</span></div>
+        <div class="row"><span class="k">Betrag</span><span class="v amt">200,00 €</span></div>
+      </div>
+      <ul>
+        <li>Auch wenn Sie das Geld bei Ihrer Bank überwiesen haben: In Harubi ist es eine Ausgabe.</li>
+        <li>Die vorhandene Kategorie „Taschengeld“ ist für erhaltenes Geld (Einnahmen) und erscheint bei Ausgaben nicht. Wenn Sie gesendetes Geld getrennt sehen möchten, legen Sie im Tab „Mehr“ unter „Kategorien verwalten“ eine Ausgabenkategorie an.</li>
+      </ul>
+      <details class="sub">
+        <summary>Wenn es ein Beitrag in eine gemeinsame Kasse war</summary>
+        <div class="subbody"><ul>
+          <li>Auch das ist eine Ausgabe, z. B. für die WG-Kasse. Wenn Sie dieses Konto selbst in Harubi führen und auch die Ausgaben davon eintragen, wählen Sie stattdessen den Typ „Überweisung“.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+
+  <details class="case" data-case="card-bill" data-s="Kreditkarte Abrechnung Lastschrift doppelt">
+    <summary><span class="q">Die Kreditkartenabrechnung wurde vom Girokonto abgebucht</span><span class="tag">Typ „Überweisung“</span></summary>
+    <div class="ans">
+      <p>Wenn Sie Ihre Kartenkäufe einzeln eintragen, tragen Sie die Abrechnung mit dem Typ „Überweisung“ vom Girokonto auf die Karte ein. Die Käufe stehen schon als Ausgaben drin. Wenn Sie die Abrechnung zusätzlich als Ausgabe eintragen, wird dasselbe Geld zweimal gezählt.</p>
+      <p class="exlbl">Beispiel:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Typ</span><span class="v">Überweisung</span></div>
+        <div class="row"><span class="k">Vermögen</span><span class="v">Girokonto</span></div>
+        <div class="row"><span class="k">Zielkonto</span><span class="v">Ihre Kreditkarte</span></div>
+        <div class="row"><span class="k">Betrag</span><span class="v amt">640,00 €</span></div>
+      </div>
+      <ul>
+        <li>Wenn die Karte noch nicht in Harubi angelegt ist: Tippen Sie im Tab „Vermögen“ oben rechts auf „+“, geben Sie einen Namen ein, wählen Sie als Typ „Karte“ und tippen Sie auf „Speichern“.</li>
+        <li>Wenn Sie nur die Abrechnung eintragen und die Käufe nicht einzeln, tragen Sie die Abrechnung als Ausgabe ein. So wird sie einmal gezählt.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" data-case="savings" data-s="Sparen Sparkonto Tagesgeld Depot Umbuchung eigenes Konto ETF-Sparplan">
+    <summary><span class="q">Ich habe Geld aufs Tagesgeld- oder Depotkonto gelegt</span><span class="tag">Typ „Überweisung“</span></summary>
+    <div class="ans">
+      <p>Tragen Sie es mit dem Typ „Überweisung“ ein. Ihr Geld hat nur den Platz gewechselt; es zählt weder als Ausgabe noch zu einem Budget.</p>
+      <p class="exlbl">Beispiel:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Typ</span><span class="v">Überweisung</span></div>
+        <div class="row"><span class="k">Vermögen</span><span class="v">Girokonto</span></div>
+        <div class="row"><span class="k">Zielkonto</span><span class="v">Tagesgeld</span></div>
+        <div class="row"><span class="k">Betrag</span><span class="v amt">300,00 €</span></div>
+      </div>
+      <ul>
+        <li>Wenn Sie später etwas von diesem Konto bezahlen, ist erst das eine Ausgabe.</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>Das Datum rutscht in den nächsten Monat</h2>
+
+  <details class="case" data-case="recurring-weekend" data-s="Dauerauftrag wiederkehrend Wochenende Werktag Montag nächster Monat doppelt Versicherung Miete">
+    <summary><span class="q">Eine wiederkehrende Ausgabe steht erst am 1. des Folgemonats</span><span class="tag">Datum</span></summary>
+    <div class="ans">
+      <p>Das passiert nur, wenn bei dieser wiederkehrenden Ausgabe „Wochenende auf den nächsten Werktag verschieben“ eingeschaltet ist. Fällt der Tag auf Samstag oder Sonntag, wird sie am Montag danach eingetragen – manchmal schon im nächsten Monat.</p>
+      <p class="exs"><span class="exlbl">Beispiel:</span> Versicherungsbeitrag jeweils zum Monatsletzten. Der 31.5.2026 ist ein Sonntag, also wird er erst am Montag, 1.6., eingetragen. Im Juni stehen dann der Mai- und der Juni-Beitrag, im Mai keiner. Über beide Monate stimmt es.</p>
+      <ul>
+        <li>Wenn die Ausgabe am eigentlichen Tag eingetragen werden soll, öffnen Sie im Tab „Mehr“ unter „Wiederkehrende Ein- und Ausgaben“ diesen Eintrag, schalten Sie „Wochenende auf den nächsten Werktag verschieben“ aus und tippen Sie auf „Speichern“. Ab dem nächsten Mal gilt der eigentliche Tag.</li>
+        <li>Bereits eingetragene Buchungen bleiben, wie sie sind. Um eine zu verschieben, öffnen Sie sie und ändern das Datum.</li>
+        <li>Wenn Ihr Budget jeden Monat stimmen soll, gehen Sie vor wie unter „<a href="#last-month">Der Stromabschlag für den Vormonat wurde erst am 1. abgebucht</a>“ beschrieben.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" data-case="last-month" data-s="Vormonat Monatsanfang zu spät Monatsende doppelt Strom Abschlag Stromabschlag Miete Abbuchung">
+    <summary><span class="q">Der Stromabschlag für den Vormonat wurde erst am 1. abgebucht</span><span class="tag">Datum</span></summary>
+    <div class="ans">
+      <p>Harubi ordnet jede Buchung dem Monat zu, in dem das Geld abging. Wenn das nur einmal vorkommt, lassen Sie es so – über beide Monate gerechnet stimmt es.</p>
+      <p class="exs"><span class="exlbl">Beispiel:</span> Der Stromabschlag für November wurde erst am 1.12. abgebucht, der für Dezember noch im Dezember. Im Dezember stehen dann zwei Abschläge, im November keiner.</p>
+      <details class="sub">
+        <summary>Wenn Ihr Budget jeden Monat stimmen soll</summary>
+        <div class="subbody">
+          <div class="compare">
+            <div class="opt">
+              <h3>Weg 1 · Datum lassen, Dezemberbudget erhöhen</h3>
+              <p>Tragen Sie den 1.12. ein. Öffnen Sie dann im Tab „Statistik“ das „Budget“, wechseln Sie zum Dezember, tippen Sie auf „Budget einrichten“ und dann auf die Zeile der Kategorie, erhöhen Sie den Betrag und tippen Sie auf „OK“.</p>
+              <p>Wenn Sie im nächsten Monat das Vormonatsbudget übernehmen, kommt der erhöhte Betrag mit. Setzen Sie ihn dann zurück.</p>
+            </div>
+            <div class="opt">
+              <h3>Weg 2 · Auf den 30.11. datieren</h3>
+              <p>Setzen Sie das Datum auf den 30.11. und notieren Sie unter „Details“ den echten Tag, z. B. „abgebucht am 1.12.“.</p>
+              <p>Ihr aktueller Saldo stimmt. Nur unter „Ein- und Auszahlungen“ dieses Kontos weicht der „Saldo“ der Zeilen vom 30.11. bis 1.12. von Ihrem Kontoauszug ab.</p>
+            </div>
+          </div>
+          <p class="note">Wenn Sie Kontoauszüge per Foto importieren, nehmen Sie Weg 1. Mit geändertem Datum erkennt der Import die Buchung nicht als dieselbe.</p>
+          <p class="small">Ein Feld „für welchen Monat“ gibt es in Harubi nicht; der Monat richtet sich allein nach dem Datum.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>In Raten zahlen</h2>
+
+  <details class="case" data-case="installments" data-s="Raten Ratenkauf Ratenzahlung Monatsrate Gebühren Zinsen Kreditkarte Fernseher">
+    <summary><span class="q">Ich habe mit der Karte in Raten gekauft</span><span class="tag">Ausgabe</span></summary>
+    <div class="ans">
+      <p>Wenn Sie den Kauf einmal als Ratenkauf eintragen, zählt jeden Monat nur die Rate dieses Monats als Ausgabe – nicht der volle Preis im Kaufmonat.</p>
+      <p class="exlbl">Beispiel:</p>
+      <div class="ledger one">
+        <div class="row"><span class="k">Fernseher für 1.200,00 € in 12 Raten</span><span class="v amt">→ jeden Monat 100,00 € Ausgabe</span></div>
+      </div>
+      <p><b>Vorher:</b> Wenn die Karte noch nicht in Harubi angelegt ist: Tippen Sie im Tab „Vermögen“ oben rechts auf „+“, geben Sie einen Namen ein, wählen Sie als Typ „Karte“ und tippen Sie auf „Speichern“. Ratenkauf gibt es nur bei Ausgaben mit einer Karte.</p>
+      <p class="note">Auf dem iPhone speichert „OK“ unter dem Betrag die Buchung sofort. Tippen Sie nicht darauf, bevor der Ratenkauf eingerichtet ist.</p>
+      <p class="steps-lbl">So geht's</p>
+      <ol class="steps">
+        <li><b class="n">1</b><span>Neue Buchung mit Typ „Ausgaben“; als Betrag den <b>Gesamtpreis</b> eintragen. „OK“ noch nicht antippen.</span></li>
+        <li><b class="n">2</b><span>Unter „Vermögen“ die Karte wählen – die Zeile „Ratenkauf“ erscheint.</span></li>
+        <li><b class="n">3</b><span>Auf „Monate festlegen“ tippen, die Anzahl wählen und im Ratenkauf-Fenster „Speichern“ tippen.</span></li>
+        <li><b class="n">4</b><span>Die Buchung mit „Speichern“ sichern (auf dem iPhone geht auch „OK“). Erst dann gilt der Ratenkauf.</span></li>
+      </ol>
+      <ul>
+        <li>Wenn Sie auf „OK“ getippt haben, bevor der Ratenkauf eingerichtet war, löschen Sie die Buchung und tragen Sie sie ab Schritt 1 neu ein.</li>
+        <li>Wenn Sie auch die Kartenabrechnung als Ausgabe eintragen, wird jede Rate ein zweites Mal gezählt. Tragen Sie die Abrechnung wie unter „<a href="#card-bill">Die Kreditkartenabrechnung wurde vom Girokonto abgebucht</a>“ beschrieben mit dem Typ „Überweisung“ ein.</li>
+      </ul>
+      <details class="sub">
+        <summary>Wenn Zinsen oder Gebühren anfallen</summary>
+        <div class="subbody"><ul>
+          <li>Beim Ratenkauf gibt es dafür kein Feld. Rechnen Sie die Gebühren in den Gesamtpreis ein; die einzelnen Raten können dann etwas von Ihrer Abrechnung abweichen.</li>
+          <li>Wenn jeder Monat genau zur Abrechnung passen soll, tragen Sie nur den Kaufpreis als Ratenkauf ein und die Gebühren laut Abrechnung als eigene Ausgabe.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <div class="ask" data-s="Backup Handywechsel">
+    <h3>Nicht dabei? Schreiben Sie uns</h3>
+    <ul>
+      <li>Beschreiben Sie kurz, um welches Geld es ging (wann, ungefähr wie viel, an wen) und wie Sie es eingetragen haben, und schreiben Sie uns eine E-Mail. Bitte keine Konto- oder Kartennummern.
+        <span class="mail">E-Mail: <a href="mailto:easyharubi@gmail.com">easyharubi@gmail.com</a></span></li>
+      <li>In der App geht das auch im Tab „Mehr“, Bereich „Hilfe“, mit „Feedback senden“. Tragen Sie unter „E-Mail für eine Antwort“ Ihre Adresse ein, wenn Sie eine Antwort möchten.</li>
+      <li>Neu bei Harubi? <a href="https://apps.apple.com/app/id6790001483">Im App Store ansehen</a></li>
+    </ul>
+  </div>
+
+  <footer>Harubi · <a href="mailto:easyharubi@gmail.com">Support (E-Mail)</a> · <a href="https://mjkong76.github.io/harubi-site/">Datenschutz</a></footer>
+  </div>
+
+  <!-- ================================================================ en -->
+  <div class="L" data-l="en" lang="en" hidden>
+  <nav>
+    <span class="brand">Harubi</span>
+    <span class="langs"><a href="?lang=ko" data-setlang="ko">한국어</a> · <strong>English</strong> · <a href="?lang=de" data-setlang="de">Deutsch</a> · <a href="?lang=ja" data-setlang="ja">日本語</a></span>
+  </nav>
+
+  <h1>How to record it</h1>
+  <p class="lede">Tricky money moments and how to record them in Harubi, a budgeting app. <a href="https://apps.apple.com/app/id6790001483">View on the App Store</a></p>
+  <p class="cur">The amounts in these examples are in dollars. If Harubi shows amounts in "원" (Korean won), open "Primary currency" under the Settings tab, tap "Change", and pick your currency. The numbers you entered stay the same; only the currency symbol changes.</p>
+
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="q" type="search" placeholder="e.g. paycheck, card bill, installments" aria-label="e.g. paycheck, card bill, installments">
+  </label>
+  <p class="empty" hidden>No match. Try a shorter word, or <a href="mailto:easyharubi@gmail.com">email us</a>.</p>
+
+  <section class="grp">
+  <h2>Money came in</h2>
+
+  <details class="case" data-case="salary" data-s="salary paycheck payday income wages">
+    <summary><span class="q">My paycheck came in</span><span class="tag">Income</span></summary>
+    <div class="ans">
+      <p>Record it as income. Use the built-in "Salary" category.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Type</span><span class="v">Income</span></div>
+        <div class="row"><span class="k">Category</span><span class="v">Salary</span></div>
+        <div class="row"><span class="k">Assets</span><span class="v">Checking</span></div>
+        <div class="row"><span class="k">Amount</span><span class="v amt">$2,500.00</span></div>
+      </div>
+      <ul>
+        <li>If you're paid on the same day every month, add it once under the Settings tab, in "Recurring income &amp; expenses". Once that day comes, it's recorded with that date the next time you open the app.</li>
+        <li>Leave "Move weekends to the next business day" off for it. If it's on, a paycheck that falls on a weekend is recorded on the following Monday.</li>
+        <li>A month in Harubi runs from the 1st to the last day. A paycheck on the 28th counts in that month. There's no setting to start the month on payday.</li>
+      </ul>
+      <details class="sub">
+        <summary>If you're paid every two weeks</summary>
+        <div class="subbody"><ul>
+          <li>Recurring items repeat once a month only. Record each paycheck when it comes in.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>I sent or moved money</h2>
+
+  <details class="case" data-case="family" data-s="allowance family parents kids send money bank transfer group account">
+    <summary><span class="q">I sent money to family</span><span class="tag">Expense</span></summary>
+    <div class="ans">
+      <p>Record it as an expense. The money now belongs to someone else, so it's spent. A Harubi <b>Transfer</b> is only for moving money between your own accounts.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Type</span><span class="v">Expense</span></div>
+        <div class="row"><span class="k">Category</span><span class="v">Family (a category you created)</span></div>
+        <div class="row"><span class="k">Assets</span><span class="v">Checking</span></div>
+        <div class="row"><span class="k">Amount</span><span class="v amt">$200.00</span></div>
+      </div>
+      <ul>
+        <li>Your bank may call it a "transfer", but in Harubi it's an expense.</li>
+        <li>The built-in "Allowance" category is for money you receive (income), so it doesn't appear for expenses. To see money you send on its own, create a spending category under the Settings tab, in "Manage categories".</li>
+      </ul>
+      <details class="sub">
+        <summary>If it went into a shared account</summary>
+        <div class="subbody"><ul>
+          <li>That's an expense too, e.g. a shared account with roommates or friends. If you track that account in Harubi and record what's spent from it, use Transfer instead.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+
+  <details class="case" data-case="card-bill" data-s="credit card bill payment double counted">
+    <summary><span class="q">My credit card bill was paid from checking</span><span class="tag">Transfer</span></summary>
+    <div class="ans">
+      <p>If you record your card purchases one by one, record the bill as a transfer from checking to the card. The purchases are already expenses; recording the bill as an expense too would count the same money twice.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Type</span><span class="v">Transfer</span></div>
+        <div class="row"><span class="k">Assets</span><span class="v">Checking</span></div>
+        <div class="row"><span class="k">To account</span><span class="v">your credit card</span></div>
+        <div class="row"><span class="k">Amount</span><span class="v amt">$640.00</span></div>
+      </div>
+      <ul>
+        <li>If the card isn't in Harubi yet, tap + at the top right of the Assets tab, enter a name, choose Type "Card" and tap "Save".</li>
+        <li>If you don't record card purchases and only record the bill, record the bill as an expense. Then it's counted once.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" data-case="savings" data-s="savings deposit investment brokerage own account move high-yield savings">
+    <summary><span class="q">I moved money to savings or investments</span><span class="tag">Transfer</span></summary>
+    <div class="ans">
+      <p>Record it as a transfer. Your money just changed places, so it isn't spending and doesn't count toward any budget.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Type</span><span class="v">Transfer</span></div>
+        <div class="row"><span class="k">Assets</span><span class="v">Checking</span></div>
+        <div class="row"><span class="k">To account</span><span class="v">High-yield savings</span></div>
+        <div class="row"><span class="k">Amount</span><span class="v amt">$300.00</span></div>
+      </div>
+      <ul>
+        <li>When you later spend from that account, that's the expense.</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>The date crossed into another month</h2>
+
+  <details class="case" data-case="recurring-weekend" data-s="recurring weekend business day Monday next month twice autopay insurance">
+    <summary><span class="q">A recurring expense landed on the 1st of next month</span><span class="tag">Date</span></summary>
+    <div class="ans">
+      <p>This only happens when "Move weekends to the next business day" is on for that item. If the day falls on a Saturday or Sunday, it's recorded on the following Monday – sometimes in the next month.</p>
+      <p class="exs"><span class="exlbl">Example:</span> an insurance payment on the last day of each month. May 31, 2026 is a Sunday, so May's payment is recorded on Monday, June 1. June then shows May's and June's payments, and May shows none. Across both months it adds up.</p>
+      <ul>
+        <li>To keep the original date, open the item under the Settings tab, in "Recurring income &amp; expenses", turn off "Move weekends to the next business day" and tap "Save". From the next occurrence on, it uses the original date.</li>
+        <li>Entries already recorded stay as they are. To move one, open it and change the date.</li>
+        <li>If you want each month's budget to line up, use the two options under <a href="#last-month">I paid last month's bill on the 1st</a>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" data-case="last-month" data-s="last month late first of the month end of month twice rent utility bill">
+    <summary><span class="q">I paid last month's bill on the 1st</span><span class="tag">Date</span></summary>
+    <div class="ans">
+      <p>Harubi puts each entry in the month the money actually left. If it was late just once, leave it – across both months it adds up.</p>
+      <p class="exs"><span class="exlbl">Example:</span> November's utility bill went out on Dec 1, and December's also went out in December. December shows two bills and November shows none.</p>
+      <details class="sub">
+        <summary>If you want each month's budget to line up</summary>
+        <div class="subbody">
+          <div class="compare">
+            <div class="opt">
+              <h3>Option 1 · Keep the date, raise December's budget</h3>
+              <p>Record it on Dec 1. Then in the Stats tab, open "Budget", go to December, tap "Budget setup", tap the category row, raise the amount and tap "OK".</p>
+              <p>If you carry over last month's budget next month, the raised amount comes with it, so lower it again.</p>
+            </div>
+            <div class="opt">
+              <h3>Option 2 · Date it Nov 30</h3>
+              <p>Set the date to Nov 30 and note the real day in Details, e.g. "paid Dec 1".</p>
+              <p>Your current balance is right. The only difference is in that account's "Money in and out": the "Balance" on the lines from Nov 30 to Dec 1 won't match your bank statement.</p>
+            </div>
+          </div>
+          <p class="note">If you import bank statements from photos, use Option 1. With a changed date, the import won't recognize it as the same entry.</p>
+          <p class="small">Harubi has no "for which month" field; the month follows the date alone.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>Paying in installments</h2>
+
+  <details class="case" data-case="installments" data-s="installments monthly payments pay over time fees interest installment plan">
+    <summary><span class="q">I bought something in card installments</span><span class="tag">Expense</span></summary>
+    <div class="ans">
+      <p>Record it once as an installment purchase, and each month only that month's payment counts as an expense – not the full price in the month you bought it.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger one">
+        <div class="row"><span class="k">a $1,200.00 TV over 12 months</span><span class="v amt">→ $100.00 a month as an expense</span></div>
+      </div>
+      <p><b>Before you start:</b> if the card isn't in Harubi yet, tap + at the top right of the Assets tab, enter a name, choose Type "Card" and tap "Save". Installments only work on expenses paid with a card.</p>
+      <p class="note">On iPhone, "OK" under the amount saves the entry right away. Don't tap it before you've set up the installments.</p>
+      <p class="steps-lbl">Steps</p>
+      <ol class="steps">
+        <li><b class="n">1</b><span>New entry, Type "Expense"; enter the <b>full price</b> as the amount. Don't tap "OK" yet.</span></li>
+        <li><b class="n">2</b><span>In "Assets", pick the card – an "Installments" row appears.</span></li>
+        <li><b class="n">3</b><span>Tap "Set months", choose the number and tap "Save" on the installments screen.</span></li>
+        <li><b class="n">4</b><span>Tap "Save" on the entry (on iPhone, "OK" does the same). The installments start only then.</span></li>
+      </ol>
+      <ul>
+        <li>If you tapped "OK" before setting up installments, the entry was saved without them. Delete it and start again from step 1.</li>
+        <li>If you also record the card bill as an expense, each payment is counted a second time. Record the bill as a transfer, as in <a href="#card-bill">My credit card bill was paid from checking</a>.</li>
+      </ul>
+      <details class="sub">
+        <summary>If there's interest or a fee</summary>
+        <div class="subbody"><ul>
+          <li>There's no field for it. Add the fee to the full price; each monthly amount may then differ slightly from your statement.</li>
+          <li>If you want every month to match your statement, set up the installments with the purchase price only and record the fee as a separate expense each month.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <div class="ask" data-s="backup new phone">
+    <h3>Not listed? Ask us</h3>
+    <ul>
+      <li>Tell us what the money was (when, roughly how much, to whom) and how you recorded it, and email us. Please don't include account or card numbers.
+        <span class="mail">Email: <a href="mailto:easyharubi@gmail.com">easyharubi@gmail.com</a></span></li>
+      <li>In the app, you can also use "Send feedback" in the Help section of the Settings tab. Fill in "Email for a reply" if you'd like an answer.</li>
+      <li>New to Harubi? <a href="https://apps.apple.com/app/id6790001483">View on the App Store</a></li>
+    </ul>
+  </div>
+
+  <footer>Harubi · <a href="mailto:easyharubi@gmail.com">Support (email)</a> · <a href="https://mjkong76.github.io/harubi-site/">Privacy Policy</a></footer>
+  </div>
+
+  <!-- ================================================================ ja -->
+  <div class="L" data-l="ja" lang="ja" hidden>
+  <nav>
+    <span class="brand">ハルビ家計簿</span>
+    <span class="langs"><a href="?lang=ko" data-setlang="ko">한국어</a> · <a href="?lang=en" data-setlang="en">English</a> · <a href="?lang=de" data-setlang="de">Deutsch</a> · <strong>日本語</strong></span>
+  </nav>
+
+  <h1>こんなときは、こう記録します</h1>
+  <p class="lede">家計簿アプリ「ハルビ家計簿」（ホーム画面での名前は「Harubi」。このページでは「Harubi」と書きます）で、記録に迷いやすいお金の付け方をまとめました。<a href="https://apps.apple.com/app/id6790001483">App Storeで見る</a></p>
+  <p class="cur">このページの金額の例は円です。アプリの金額が「원」（韓国ウォン）で表示されるときは、「設定」タブの「メイン通貨の設定」を開き、「変更」を押して円を選んでください。入力した金額の数字はそのままで、通貨の記号だけが変わります。</p>
+
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="q" type="search" placeholder="例：給料、カード代金、分割払い" aria-label="例：給料、カード代金、分割払い">
+  </label>
+  <p class="empty" hidden>当てはまる例がありません。短い言葉で探し直してみてください。見つからないときは、<a href="mailto:easyharubi@gmail.com">メール</a>でご質問ください。</p>
+
+  <section class="grp">
+  <h2>お金が入ってきた</h2>
+
+  <details class="case" data-case="salary" data-s="給料 給与 給料日 賞与 ボーナス 手取り 収入 入ったお金">
+    <summary><span class="q">給料が振り込まれました</span><span class="tag">収入</span></summary>
+    <div class="ans">
+      <p>収入として記録します。カテゴリは最初からある「給与」を選びます。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger">
+        <div class="row"><span class="k">種類</span><span class="v">収入</span></div>
+        <div class="row"><span class="k">カテゴリ</span><span class="v">給与</span></div>
+        <div class="row"><span class="k">資産</span><span class="v">普通預金</span></div>
+        <div class="row"><span class="k">金額</span><span class="v amt">¥250,000</span></div>
+      </div>
+      <ul>
+        <li>毎月同じ日に振り込まれるなら、「設定」タブの「くり返しの収入・支出」に一度登録しておきましょう。その日以降にアプリを開くと、その日付で自動で記録されます。</li>
+        <li>このとき「週末なら翌営業日に」はオフのままにしてください。オンにすると、給料日が土・日に当たる月は、翌月曜日の日付で記録されます（祝日は対象外です）。</li>
+        <li>Harubiの1か月は1日から末日までです。25日に振り込まれた給料は、その月の収入です。給料日から次の給料日までを1か月とする設定はありません。</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>お金を送った・移した</h2>
+
+  <details class="case" data-case="family" data-s="仕送り 生活費 お小遣い 送金 振込 振り込み 口座振替 実家 親 子ども 配偶者 夫婦 会費">
+    <summary><span class="q">家族に仕送り・生活費を送りました</span><span class="tag">支出</span></summary>
+    <div class="ans">
+      <p>支出として記録します。親や子ども、配偶者など、自分以外の人にお金が渡るので、支出になります。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger">
+        <div class="row"><span class="k">種類</span><span class="v">支出</span></div>
+        <div class="row"><span class="k">カテゴリ</span><span class="v">仕送り（自分で作った支出カテゴリ）</span></div>
+        <div class="row"><span class="k">資産</span><span class="v">普通預金</span></div>
+        <div class="row"><span class="k">金額</span><span class="v amt">¥30,000</span></div>
+      </div>
+      <ul>
+        <li>Harubiの<b>「振替」</b>は、自分の口座やカードの間でお金を動かすときだけ使います。銀行の「口座振替」（自動引き落とし）とは別のものです。</li>
+        <li>相手が自分以外なら、銀行で「振込」でも「口座振替」でも支出です。</li>
+        <li>最初からある「お小遣い」は、もらったお金を記録する収入カテゴリです。仕送りを分けて見たいときは、「設定」タブの「カテゴリ管理」で支出カテゴリを作ります。</li>
+      </ul>
+      <details class="sub">
+        <summary>家族と共有している口座に送ったお金なら</summary>
+        <div class="subbody"><ul>
+          <li>その共有口座もHarubiに登録しているなら振替、していないなら支出で記録します。</li>
+          <li>振替にするのは、その口座から使ったお金もHarubiに記録している場合です。</li>
+          <li>配偶者も「自分以外」に入ります。共有口座ではなく配偶者本人の口座に送ったお金は、支出です。</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+
+  <details class="case" data-case="card-bill" data-s="カード代金 クレジットカード クレカ 引き落とし 請求 二重計上">
+    <summary><span class="q">カード代金が口座から引き落とされました</span><span class="tag">振替</span></summary>
+    <div class="ans">
+      <p>振替（口座からカードへの移動）で記録します。カードで買ったものを一つずつ記録している場合です。買ったものはもう支出に入っているので、カード代金まで支出にすると、同じお金が二度数えられます。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger">
+        <div class="row"><span class="k">種類</span><span class="v">振替</span></div>
+        <div class="row"><span class="k">資産</span><span class="v">普通預金</span></div>
+        <div class="row"><span class="k">振替先（お金の移し先）</span><span class="v">自分のカード</span></div>
+        <div class="row"><span class="k">金額</span><span class="v amt">¥64,000</span></div>
+      </div>
+      <ul>
+        <li>Harubiでは、カードも「資産」の一覧に入ります。そのカードをまだ登録していないなら、「資産」タブ右上の「+」を押して名前を入れ、種類で「カード」を選んで「保存」を押します。</li>
+        <li>カードで買ったものは記録せず、カード代金だけを記録するなら、カード代金を支出として記録します。この場合、同じお金を二度数えることはありません。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" data-case="savings" data-s="貯金 積立 つみたて NISA 新NISA 投資 証券口座 定期預金 自分の口座 移動">
+    <summary><span class="q">積立・NISAの口座にお金を移しました</span><span class="tag">振替</span></summary>
+    <div class="ans">
+      <p>振替で記録します。自分のお金の置き場所が変わっただけなので、使ったお金としては数えず、どの予算にも入りません。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger">
+        <div class="row"><span class="k">種類</span><span class="v">振替</span></div>
+        <div class="row"><span class="k">資産</span><span class="v">普通預金</span></div>
+        <div class="row"><span class="k">振替先</span><span class="v">証券口座</span></div>
+        <div class="row"><span class="k">金額</span><span class="v amt">¥30,000</span></div>
+      </div>
+      <ul>
+        <li>あとでその口座のお金を使ったら、そのときに支出として記録します。</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>日付が月をまたいだ</h2>
+
+  <details class="case" data-case="recurring-weekend" data-s="くり返し 毎月 自動引き落とし 保険料 サブスク 週末 翌営業日 月曜 祝日">
+    <summary><span class="q">くり返しの支出が翌月1日に記録されました</span><span class="tag">日付</span></summary>
+    <div class="ans">
+      <p>土・日の分が翌月曜日にずれたためです。「週末なら翌営業日に」がオンのくり返しの支出は、くり返す日が土・日なら翌月曜日に記録されるので、月をまたぐこともあります。</p>
+      <p class="exs"><span class="exlbl">例）</span>毎月末日に引き落とされる保険料なら、2026年5月31日（日）の分が6月1日（月）に記録されます。そのため6月には5月分と6月分の2件が表示され、5月は0件です。2か月分を合計すれば正しい金額になります。</p>
+      <ul>
+        <li>元の日付で記録したいなら、「設定」タブの「くり返しの収入・支出」でその項目を開き、「週末なら翌営業日に」をオフにして「保存」を押します。次の回から元の日付で記録されます。</li>
+        <li>ずれるのは土・日だけです。祝日は対象外で、その日のまま記録されます。</li>
+        <li>すでに記録された取引はそのままです。動かしたいときは、その取引を開いて日付を直します。</li>
+        <li>月ごとの予算を合わせたいなら、<a href="#last-month">先月分を今月1日に払いました</a> の二つの方法が使えます。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" data-case="last-month" data-s="先月分 何月分 月初 1日 遅れて 月末 月謝">
+    <summary><span class="q">先月分を今月1日に払いました</span><span class="tag">日付</span></summary>
+    <div class="ans">
+      <p>遅れたのが一度だけなら、そのままで大丈夫です。Harubiは、お金が出ていった日付で月を分けます。2か月分を合計すれば正しい金額になります。</p>
+      <p class="exs"><span class="exlbl">例）</span>11月分の仕送りを12月1日に送り、12月分も12月中に送ったなら、12月には2件が表示され、11月はその分少なく見えます。</p>
+      <details class="sub">
+        <summary>月ごとの予算を合わせたいなら</summary>
+        <div class="subbody">
+          <div class="compare">
+            <div class="opt">
+              <h3>方法1・日付はそのままで、12月の予算を増やす</h3>
+              <p>12月1日で記録します。そのあと「統計」タブの「予算」で12月に切り替え、「予算設定」を押してそのカテゴリの行を押し、金額を増やして「確認」を押します。</p>
+              <p>翌月に予算を引き継ぐと増やした分も引き継がれるので、そのときに元の金額に戻してください。</p>
+            </div>
+            <div class="opt">
+              <h3>方法2・日付を11月30日にする</h3>
+              <p>日付を11月30日にして、「内容」欄に「12/1に送金」のように実際の日を残します。</p>
+              <p>今の残高は合っています。その口座の「入出金明細」で、11月30日〜12月1日の行の「残高」だけが、銀行の明細と違って見えます。</p>
+            </div>
+          </div>
+          <p class="small">Harubiには「何月分」を記録する欄はありません。月は日付だけで決まります。</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>分けて払った</h2>
+
+  <details class="case" data-case="installments" data-s="分割払い 分割 カード分割 回数 12回払い 手数料 分割手数料 利息">
+    <summary><span class="q">カードの分割払いで買いました</span><span class="tag">支出</span></summary>
+    <div class="ans">
+      <p>毎月、その月の分だけが支出になります。分割払いとして一度記録すれば、買った月に全額が計上されることはありません。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger one">
+        <div class="row"><span class="k">¥120,000・12回</span><span class="v amt">→ 毎月¥10,000ずつ支出</span></div>
+      </div>
+      <p><b>準備：</b>そのカードをまだHarubiに登録していないなら、「資産」タブ右上の「+」を押して名前を入れ、種類で「カード」を選んで「保存」を押します。分割払いは、カードで記録した支出にだけ設定できます。</p>
+      <p class="note">iPhoneでは、金額の下の「確認」も「保存」と同じく、押すとその場で取引が保存されるので、「確認」を押す前に分割払いを選んでください。</p>
+      <p class="steps-lbl">記録する順番</p>
+      <ol class="steps">
+        <li><b class="n">1</b><span>新しい取引で種類は「支出」、金額に<b>分割払いの総額</b>を入れます。「確認」はまだ押しません。</span></li>
+        <li><b class="n">2</b><span>「資産」でそのカードを選ぶと、「分割払い」の行が出ます。</span></li>
+        <li><b class="n">3</b><span>「支払回数を決める」を押して回数を選び、分割払いの画面の「保存」を押します。</span></li>
+        <li><b class="n">4</b><span>取引の画面の「保存」（iPhoneでは「確認」でも可）を押すと、分割払いが設定されます。</span></li>
+      </ol>
+      <ul>
+        <li>分割払いを選ぶ前に「確認」を押して、分割払いなしで保存されたなら、その取引を削除して、最初から記録し直してください。</li>
+        <li>カード代金まで支出として記録すると、分割払いの分がもう一度数えられます。カード代金は <a href="#card-bill">カード代金が口座から引き落とされました</a> のとおり、振替で記録します。</li>
+      </ul>
+      <details class="sub">
+        <summary>利息・手数料がかかる分割払いなら</summary>
+        <div class="subbody"><ul>
+          <li>分割払いの画面に利息・手数料の欄はありません。手数料を含めた総額で設定することもできます。このとき、月ごとの金額がカードの明細と少し違うことがあります。</li>
+          <li>明細と毎月ぴったり合わせたいなら、元の金額だけで分割払いを設定し、手数料は明細を見てその月の支出として別に記録します。</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <div class="ask" data-s="バックアップ 機種変更 データ移行">
+    <h3>ここにない場合は、お問い合わせください</h3>
+    <ul>
+      <li>どんなお金だったか（いつ、だいたいいくら、誰に）と、どう記録してみたかを、メールでお送りください。口座番号・カード番号は書かないでください。
+        <span class="mail">メール：<a href="mailto:easyharubi@gmail.com">easyharubi@gmail.com</a></span></li>
+      <li>アプリからは、「設定」タブの「開発者に意見を送る」でも送れます。返信が必要な場合は、「返信先のメールアドレス」欄にご入力ください。</li>
+      <li>Harubiをまだお使いでない方は、<a href="https://apps.apple.com/app/id6790001483">App Storeのページ</a>をご覧ください。</li>
+    </ul>
+  </div>
+
+  <footer>Harubi · <a href="mailto:easyharubi@gmail.com">サポート（メール）</a> · <a href="https://mjkong76.github.io/harubi-site/">プライバシーポリシー（韓国語・英語）</a></footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'harubi-help-lang';
+  var LANGS = ['ko', 'en', 'de', 'ja'];
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.L'));
+  var cur = 'ko';
+
+  function block(l) { return document.querySelector('.L[data-l="' + l + '"]'); }
+  function cases(b) { return Array.prototype.slice.call(b.querySelectorAll('details.case')); }
+
+  function filter(b, v) {
+    var words = v.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var hits = [], top = [];
+    cases(b).forEach(function (d) {
+      var head = ((d.getAttribute('data-s') || '') + ' ' + d.querySelector('summary .q').textContent).toLowerCase();
+      var hay = head + ' ' + d.textContent.toLowerCase();
+      var hit = words.every(function (w) { return hay.indexOf(w) !== -1; });
+      d.hidden = !hit;
+      if (hit) hits.push(d);
+      if (hit && words.every(function (w) { return head.indexOf(w) !== -1; })) top.push(d);
+      d.open = false;
+    });
+    /* 비 §13.3: 제목·숨은 낱말에서 걸린 사례가 하나면 그것을 펼침, 없으면 본문 일치가 하나일 때만 펼침 */
+    if (words.length && top.length === 1) top[0].open = true;
+    else if (words.length && top.length === 0 && hits.length === 1) hits[0].open = true;
+    /* 비 §17.4: 백업·기기 변경 같은 숨은 검색어는 사례 대신 묻는 길로 */
+    var ask = b.querySelector('.ask');
+    var askHit = words.length && words.every(function (w) { return (ask.getAttribute('data-s') || '').toLowerCase().indexOf(w) !== -1; });
+    ask.classList.toggle('hit', !!askHit);
+    if (askHit) {
+      hits = [];
+      cases(b).forEach(function (d) { d.hidden = top.indexOf(d) === -1; d.open = false; if (!d.hidden) hits.push(d); });
+    }
+    b.querySelectorAll('.grp').forEach(function (g) {
+      g.hidden = !g.querySelector('details.case:not([hidden])');
+    });
+    b.querySelector('.empty').hidden = hits.length !== 0;
+  }
+
+  function setLang(l, save) {
+    if (LANGS.indexOf(l) === -1) l = 'ko';
+    cur = l;
+    blocks.forEach(function (b) {
+      var on = b.getAttribute('data-l') === l;
+      b.hidden = !on;
+      cases(b).forEach(function (d) {
+        if (on) d.id = d.getAttribute('data-case'); else d.removeAttribute('id');
+      });
+    });
+    document.documentElement.lang = l;
+    var b = block(l);
+    b.querySelector('.q').value = '';
+    filter(b, '');
+    if (save) {
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+      try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u.toString()); } catch (e) {}
+    }
+  }
+
+  function openCase(id, smooth) {
+    if (!id) return false;
+    var b = block(cur);
+    var d = b.querySelector('details.case[data-case="' + id + '"]');
+    if (!d) return false;
+    if (d.hidden) { b.querySelector('.q').value = ''; filter(b, ''); }
+    d.open = true;
+    d.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    var s = d.querySelector('summary'); if (s) s.focus({ preventScroll: true });
+    return true;
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var sl = a.getAttribute('data-setlang');
+    if (sl) {
+      e.preventDefault();
+      setLang(sl, true);
+      var h = location.hash.slice(1);
+      if (h) openCase(h, false); else window.scrollTo(0, 0);
+      return;
+    }
+    if (a.hasAttribute('data-dead')) { e.preventDefault(); return; }
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) === '#' && href.length > 1) {
+      if (openCase(href.slice(1), true)) {
+        e.preventDefault();
+        try { history.pushState(null, '', href); } catch (err) {}
+      }
+    }
+  });
+
+  window.addEventListener('hashchange', function () { openCase(location.hash.slice(1), true); });
+  window.addEventListener('popstate', function () { openCase(location.hash.slice(1), false); });
+
+  blocks.forEach(function (b) {
+    b.querySelector('.q').addEventListener('input', function (e) { filter(b, e.target.value); });
+  });
+
+  /* 주소로 언어 고르기: help.html?lang=ja (사례는 #prepay 처럼 뒤에) — 주소가 저장값보다 먼저 */
+  var urlLang = null;
+  try { urlLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (urlLang) urlLang = urlLang.toLowerCase().slice(0, 2);
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  setLang(LANGS.indexOf(urlLang) !== -1 ? urlLang : (saved || 'ko'), false);
+  if (location.hash.length > 1) openCase(location.hash.slice(1), false);
+})();
+</script>
+</body>
+</html>
