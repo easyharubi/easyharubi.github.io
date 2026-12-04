@@ -1,6 +1,6 @@
 # Harubi (하루비 가계부 / ハルビ家計簿)
 
-> Harubi is a budget app for iPhone and iPad (iOS / iPadOS 17 or later). You photograph a receipt, or type a short line of text, and Harubi fills in the date and amount. Text in photos is read on the device, and you check every entry before it is saved.
+> Harubi is a budget app for iPhone and iPad (iOS / iPadOS 17 or later). You photograph a receipt, pick a photo or screenshot, share images (up to 10 at a time) or text such as a card payment message from another app, or type a short line of text, and Harubi fills in the date and amount. Text in photos is read on the device, and you check every entry before it is saved.
 
 ## Facts
 
