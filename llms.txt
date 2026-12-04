@@ -5,7 +5,7 @@
 ## Facts
 
 - Platforms: iPhone and iPad, iOS / iPadOS 17 or later.
-- Price: nothing to pay to download or to use today's features; no subscription, no ads. In the future, some new features may be added as a one-time in-app purchase; today's features will not be locked.
+- Price: as of December 2026, nothing to pay to download or to use the existing features; no subscription, no ads. In the future, some new features may be added as a one-time in-app purchase; the features available as of December 2026 will not be locked.
 - No bank connection. No account or sign-up — records currently stay only on each device. Backups kept inside the app are deleted along with the app, so save a copy of the backup file outside the app.
 - Text recognition runs on the device (Apple Vision). There is no recognition server.
 - Transaction records are stored on the device. Only feedback or a recognition report that you choose to send reaches the developer.
