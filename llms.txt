@@ -6,15 +6,15 @@
 
 - Platforms: iPhone and iPad, iOS / iPadOS 17 or later.
 - Price: free to download, no subscription, no ads. Features you use today will not be locked; some features added in future may be a one-time purchase.
-- No bank connection. No account or sign-up — records stay on each device, so keep your own copy of the backup file outside the app; in-app backups are deleted with the app.
+- No bank connection. No account or sign-up — records stay only on each device. Backups kept inside the app are deleted along with the app, so save a copy of the backup file outside the app.
 - Text recognition runs on the device (Apple Vision). There is no recognition server.
 - Transaction records are stored on the device. Only feedback or a recognition report that you choose to send reaches the developer.
 - App languages: Korean, English, German, Japanese.
 - Receipts: most tested with South Korean receipts. Japanese receipts: date and amount are usually read; store names often need correcting. German receipts: small test set. US and Philippine receipts: not tested.
 - Bank and card app screenshots and card approval text messages have been tested with Korean apps; not yet with US or German apps.
 - One-line text entry is available when the app is in Korean, German or Japanese.
-- Backup: a JSON file that you share and restore yourself. Photos and videos attached to diary notes are not included.
-- Paper bank statements: Harubi tries to read them, but expect to correct or add rows in the review list.
+- Backup: a JSON file that you share and restore yourself. It contains your records as text only; photos and videos attached to transactions are not included.
+- Paper bank statements: Harubi tries to read them, but expect to correct or add rows on the check screen shown before saving.
 
 ## What Harubi does not do
 
