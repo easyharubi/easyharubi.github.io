@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>こんなときは、こう記録します — ハルビ家計簿 ヘルプ</title>
+<meta name="description" content="給料、カード代金の引き落とし、積立への振替など、家計簿で迷いやすいお金の記録方法を、ハルビ家計簿の例で説明します。">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://easyharubi.github.io/ja/help/">
+<link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/help/">
+<link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/help/">
+<link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/help/">
+<link rel="alternate" hreflang="ja" href="https://easyharubi.github.io/ja/help/">
+<link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/help/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="こんなときは、こう記録します — ハルビ家計簿 ヘルプ">
+<meta property="og:description" content="給料、カード代金の引き落とし、積立への振替など、家計簿で迷いやすいお金の記録方法を、ハルビ家計簿の例で説明します。">
+<meta property="og:url" content="https://easyharubi.github.io/ja/help/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* Layout: harubi-site 랜딩과 같은 한 줄 기둥(760px) + 질문 목록, 펼치면 사례 카드 */
+  :root {
+    --bg: #ffffff; --fg: #1c1c1e; --muted: #6b6b72; --line: #e4e4ea;
+    --card: #f7f7f9; --accent: #4f46e5; --accent-ink: #ffffff; --mark: #eeecff;
+    --ok: #0f7b4a; --ok-bg: #e7f6ee; --warn: #9a5b00; --warn-bg: #fff3df;
+    --note-bg: #fffbe6; --note-line: #f0e2a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111114; --fg: #ececef; --muted: #9a9aa2; --line: #2b2b32;
+      --card: #191920; --accent: #7c8cff; --accent-ink: #101015; --mark: #23233a;
+      --ok: #5fd39a; --ok-bg: #16281f; --warn: #f0b45a; --warn-bg: #2c2214;
+      --note-bg: #26230f; --note-line: #4a4320; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111114; --fg: #ececef; --muted: #9a9aa2; --line: #2b2b32;
+    --card: #191920; --accent: #7c8cff; --accent-ink: #101015; --mark: #23233a;
+    --ok: #5fd39a; --ok-bg: #16281f; --warn: #f0b45a; --warn-bg: #2c2214;
+    --note-bg: #26230f; --note-line: #4a4320; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+    color: var(--fg); background: var(--bg); word-break: keep-all; overflow-wrap: anywhere;
+  }
+  [lang="de"], [lang="en"] { word-break: normal; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  [lang="ja"] { word-break: normal; line-break: strict; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; }
+  .wrap {
+    max-width: 760px; margin: 0 auto;
+    padding-block: 24px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  nav { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  nav .brand { color: var(--fg); font-weight: 700; }
+  nav .langs { margin-left: auto; }
+  nav .langs strong { color: var(--fg); }
+  a { color: var(--accent); }
+  h1 { font-size: 30px; line-height: 1.3; margin: 24px 0 8px; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: 13px; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin: 32px 0 8px; }
+  .lede { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .lede a { white-space: nowrap; }
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--card);
+  }
+  .search svg { flex: none; color: var(--muted); }
+  .search input { border: 0; background: transparent; font: inherit; color: var(--fg); flex: 1; min-width: 0; outline: none; }
+  .search input::placeholder { color: var(--muted); }
+  .search:focus-within { border-color: var(--accent); }
+  .empty { color: var(--muted); padding: 14px 4px; margin: 0; }
+
+  /* 질문 접힘 (1층) */
+  details.case { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+  .grp h2 + details.case { border-top: 1px solid var(--line); }
+  details.case > summary {
+    list-style: none; cursor: pointer; padding: 12px 4px; min-height: 48px;
+    display: flex; gap: 12px; align-items: center;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  summary .q { font-weight: 600; flex: 1; min-width: 0; }
+  summary .tag { font-size: 12px; color: var(--muted); text-align: right; max-width: 42%; }
+  details.case > summary::after {
+    content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 4px 0;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); transition: transform .15s ease;
+  }
+  details.case[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+  .ans { padding: 0 4px 20px; }
+  .ans p { margin: 0 0 12px; }
+  .ans ul { margin: 0 0 12px; padding-left: 20px; }
+  .ans li { margin: 4px 0; }
+
+  /* 조건 접힘 (2층 · 한 단계 안쪽, 가벼운 무게) */
+  details.sub { margin: 8px 0 12px; border-left: 3px solid var(--line); padding-left: 12px; }
+  details.sub > summary {
+    list-style: none; cursor: pointer; color: var(--accent); font-weight: 500; font-size: 15px;
+    padding: 8px 0; min-height: 44px; display: flex; gap: 8px; align-items: center;
+  }
+  details.sub > summary::before { content: "▸"; flex: none; transition: transform .15s ease; }
+  details.sub[open] > summary::before { transform: rotate(90deg); }
+  details.sub[open] { border-left-color: var(--accent); }
+  .subbody { padding: 2px 0 4px; }
+
+  .exlbl { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  .ledger {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    padding: 12px 14px; margin: 0 0 14px; font-size: 15px;
+  }
+  .ledger .row { display: flex; justify-content: space-between; gap: 12px; }
+  .ledger .row + .row { margin-top: 4px; }
+  .ledger .k { color: var(--muted); flex: none; }
+  .ledger .v { text-align: right; min-width: 0; }
+  .ledger .amt { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .ledger.one .row { flex-wrap: wrap; }
+  .ledger.one .k { flex: 1 1 auto; color: var(--fg); }
+  .exs { background: var(--card); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  .exs .exlbl { display: inline; margin-right: 4px; }
+
+  .steps-lbl { font-weight: 600; margin: 4px 0 6px; }
+  .steps { display: grid; gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; margin: 0; }
+  .steps b.n {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+    font-size: 13px; display: grid; place-items: center; margin-top: 1px;
+  }
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 4px 0 12px; }
+  .opt { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .opt h3 { font-size: 15px; margin: 0 0 6px; line-height: 1.5; }
+  .opt p { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  .opt p:last-child { margin-bottom: 0; }
+  .note { font-size: 14px; background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 10px; padding: 10px 12px; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  .ask { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .ask h3 { font-size: 18px; margin: 0 0 8px; }
+  .ask ul { margin: 0; padding-left: 20px; }
+  .ask li { margin: 6px 0; }
+  .ask .mail { display: block; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) { details[open] > .ans { animation: fade .18s ease-out; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .cur { font-size: 14px; color: var(--muted); background: var(--card); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; }
+  .ask.hit { border-top-color: var(--accent); }
+  @keyframes fade { from { opacity: .4; } to { opacity: 1; } }
+  @media (max-width: 420px) { h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="L" data-l="ja" lang="ja">
+  <nav>
+    <span class="brand">ハルビ家計簿</span>
+    <span class="langs"><a href="../../ko/help/" data-setlang="ko" hreflang="ko">한국어</a> · <a href="../../en/help/" data-setlang="en" hreflang="en">English</a> · <a href="../../de/help/" data-setlang="de" hreflang="de">Deutsch</a> · <strong>日本語</strong></span>
+  </nav>
+
+  <h1>こんなときは、こう記録します</h1>
+  <p class="lede">家計簿アプリ「ハルビ家計簿」（ホーム画面での名前は「Harubi」。このページでは「Harubi」と書きます）で、記録に迷いやすいお金の付け方をまとめました。<a href="https://apps.apple.com/app/id6790001483">App Storeで見る</a></p>
+  <p class="cur">このページの金額の例は円です。アプリの金額が「원」（韓国ウォン）で表示されるときは、「設定」タブの「メイン通貨の設定」を開き、「変更」を押して円を選んでください。入力した金額の数字はそのままで、通貨の記号だけが変わります。</p>
+
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="q" type="search" placeholder="例：給料、カード代金、分割払い" aria-label="例：給料、カード代金、分割払い">
+  </label>
+  <p class="empty" hidden>当てはまる例がありません。短い言葉で探し直してみてください。見つからないときは、<a href="mailto:easyharubi@gmail.com">メール</a>でご質問ください。</p>
+
+  <section class="grp">
+  <h2>お金が入ってきた</h2>
+
+  <details class="case" id="salary" data-case="salary" data-s="給料 給与 給料日 賞与 ボーナス 手取り 収入 入ったお金">
+    <summary><span class="q">給料が振り込まれました</span><span class="tag">収入</span></summary>
+    <div class="ans">
+      <p>収入として記録します。カテゴリは最初からある「給与」を選びます。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger">
+        <div class="row"><span class="k">種類</span><span class="v">収入</span></div>
+        <div class="row"><span class="k">カテゴリ</span><span class="v">給与</span></div>
+        <div class="row"><span class="k">資産</span><span class="v">普通預金</span></div>
+        <div class="row"><span class="k">金額</span><span class="v amt">¥250,000</span></div>
+      </div>
+      <ul>
+        <li>毎月同じ日に振り込まれるなら、「設定」タブの「くり返しの収入・支出」に一度登録しておきましょう。その日以降にアプリを開くと、その日付で自動で記録されます。</li>
+        <li>このとき「週末なら翌営業日に」はオフのままにしてください。オンにすると、給料日が土・日に当たる月は、翌月曜日の日付で記録されます（祝日は対象外です）。</li>
+        <li>Harubiの1か月は1日から末日までです。25日に振り込まれた給料は、その月の収入です。給料日から次の給料日までを1か月とする設定はありません。</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>お金を送った・移した</h2>
+
+  <details class="case" id="family" data-case="family" data-s="仕送り 生活費 お小遣い 送金 振込 振り込み 口座振替 実家 親 子ども 配偶者 夫婦 会費">
+    <summary><span class="q">家族に仕送り・生活費を送りました</span><span class="tag">支出</span></summary>
+    <div class="ans">
+      <p>支出として記録します。親や子ども、配偶者など、自分以外の人にお金が渡るので、支出になります。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger">
+        <div class="row"><span class="k">種類</span><span class="v">支出</span></div>
+        <div class="row"><span class="k">カテゴリ</span><span class="v">仕送り（自分で作った支出カテゴリ）</span></div>
+        <div class="row"><span class="k">資産</span><span class="v">普通預金</span></div>
+        <div class="row"><span class="k">金額</span><span class="v amt">¥30,000</span></div>
+      </div>
+      <ul>
+        <li>Harubiの<b>「振替」</b>は、自分の口座やカードの間でお金を動かすときだけ使います。銀行の「口座振替」（自動引き落とし）とは別のものです。</li>
+        <li>相手が自分以外なら、銀行で「振込」でも「口座振替」でも支出です。</li>
+        <li>最初からある「お小遣い」は、もらったお金を記録する収入カテゴリです。仕送りを分けて見たいときは、「設定」タブの「カテゴリ管理」で支出カテゴリを作ります。</li>
+      </ul>
+      <details class="sub">
+        <summary>家族と共有している口座に送ったお金なら</summary>
+        <div class="subbody"><ul>
+          <li>その共有口座もHarubiに登録しているなら振替、していないなら支出で記録します。</li>
+          <li>振替にするのは、その口座から使ったお金もHarubiに記録している場合です。</li>
+          <li>配偶者も「自分以外」に入ります。共有口座ではなく配偶者本人の口座に送ったお金は、支出です。</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+
+  <details class="case" id="card-bill" data-case="card-bill" data-s="カード代金 クレジットカード クレカ 引き落とし 請求 二重計上">
+    <summary><span class="q">カード代金が口座から引き落とされました</span><span class="tag">振替</span></summary>
+    <div class="ans">
+      <p>振替（口座からカードへの移動）で記録します。カードで買ったものを一つずつ記録している場合です。買ったものはもう支出に入っているので、カード代金まで支出にすると、同じお金が二度数えられます。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger">
+        <div class="row"><span class="k">種類</span><span class="v">振替</span></div>
+        <div class="row"><span class="k">資産</span><span class="v">普通預金</span></div>
+        <div class="row"><span class="k">振替先（お金の移し先）</span><span class="v">自分のカード</span></div>
+        <div class="row"><span class="k">金額</span><span class="v amt">¥64,000</span></div>
+      </div>
+      <ul>
+        <li>Harubiでは、カードも「資産」の一覧に入ります。そのカードをまだ登録していないなら、「資産」タブ右上の「+」を押して名前を入れ、種類で「カード」を選んで「保存」を押します。</li>
+        <li>カードで買ったものは記録せず、カード代金だけを記録するなら、カード代金を支出として記録します。この場合、同じお金を二度数えることはありません。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" id="savings" data-case="savings" data-s="貯金 積立 つみたて NISA 新NISA 投資 証券口座 定期預金 自分の口座 移動">
+    <summary><span class="q">積立・NISAの口座にお金を移しました</span><span class="tag">振替</span></summary>
+    <div class="ans">
+      <p>振替で記録します。自分のお金の置き場所が変わっただけなので、使ったお金としては数えず、どの予算にも入りません。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger">
+        <div class="row"><span class="k">種類</span><span class="v">振替</span></div>
+        <div class="row"><span class="k">資産</span><span class="v">普通預金</span></div>
+        <div class="row"><span class="k">振替先</span><span class="v">証券口座</span></div>
+        <div class="row"><span class="k">金額</span><span class="v amt">¥30,000</span></div>
+      </div>
+      <ul>
+        <li>あとでその口座のお金を使ったら、そのときに支出として記録します。</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>日付が月をまたいだ</h2>
+
+  <details class="case" id="recurring-weekend" data-case="recurring-weekend" data-s="くり返し 毎月 自動引き落とし 保険料 サブスク 週末 翌営業日 月曜 祝日">
+    <summary><span class="q">くり返しの支出が翌月1日に記録されました</span><span class="tag">日付</span></summary>
+    <div class="ans">
+      <p>土・日の分が翌月曜日にずれたためです。「週末なら翌営業日に」がオンのくり返しの支出は、くり返す日が土・日なら翌月曜日に記録されるので、月をまたぐこともあります。</p>
+      <p class="exs"><span class="exlbl">例）</span>毎月末日に引き落とされる保険料なら、2026年5月31日（日）の分が6月1日（月）に記録されます。そのため6月には5月分と6月分の2件が表示され、5月は0件です。2か月分を合計すれば正しい金額になります。</p>
+      <ul>
+        <li>元の日付で記録したいなら、「設定」タブの「くり返しの収入・支出」でその項目を開き、「週末なら翌営業日に」をオフにして「保存」を押します。次の回から元の日付で記録されます。</li>
+        <li>ずれるのは土・日だけです。祝日は対象外で、その日のまま記録されます。</li>
+        <li>すでに記録された取引はそのままです。動かしたいときは、その取引を開いて日付を直します。</li>
+        <li>月ごとの予算を合わせたいなら、<a href="#last-month">先月分を今月1日に払いました</a> の二つの方法が使えます。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" id="last-month" data-case="last-month" data-s="先月分 何月分 月初 1日 遅れて 月末 月謝">
+    <summary><span class="q">先月分を今月1日に払いました</span><span class="tag">日付</span></summary>
+    <div class="ans">
+      <p>遅れたのが一度だけなら、そのままで大丈夫です。Harubiは、お金が出ていった日付で月を分けます。2か月分を合計すれば正しい金額になります。</p>
+      <p class="exs"><span class="exlbl">例）</span>11月分の仕送りを12月1日に送り、12月分も12月中に送ったなら、12月には2件が表示され、11月はその分少なく見えます。</p>
+      <details class="sub">
+        <summary>月ごとの予算を合わせたいなら</summary>
+        <div class="subbody">
+          <div class="compare">
+            <div class="opt">
+              <h3>方法1・日付はそのままで、12月の予算を増やす</h3>
+              <p>12月1日で記録します。そのあと「統計」タブの「予算」で12月に切り替え、「予算設定」を押してそのカテゴリの行を押し、金額を増やして「確認」を押します。</p>
+              <p>翌月に予算を引き継ぐと増やした分も引き継がれるので、そのときに元の金額に戻してください。</p>
+            </div>
+            <div class="opt">
+              <h3>方法2・日付を11月30日にする</h3>
+              <p>日付を11月30日にして、「内容」欄に「12/1に送金」のように実際の日を残します。</p>
+              <p>今の残高は合っています。その口座の「入出金明細」で、11月30日〜12月1日の行の「残高」だけが、銀行の明細と違って見えます。</p>
+            </div>
+          </div>
+          <p class="small">Harubiには「何月分」を記録する欄はありません。月は日付だけで決まります。</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>分けて払った</h2>
+
+  <details class="case" id="installments" data-case="installments" data-s="分割払い 分割 カード分割 回数 12回払い 手数料 分割手数料 利息">
+    <summary><span class="q">カードの分割払いで買いました</span><span class="tag">支出</span></summary>
+    <div class="ans">
+      <p>毎月、その月の分だけが支出になります。分割払いとして一度記録すれば、買った月に全額が計上されることはありません。</p>
+      <p class="exlbl">例）</p>
+      <div class="ledger one">
+        <div class="row"><span class="k">¥120,000・12回</span><span class="v amt">→ 毎月¥10,000ずつ支出</span></div>
+      </div>
+      <p><b>準備：</b>そのカードをまだHarubiに登録していないなら、「資産」タブ右上の「+」を押して名前を入れ、種類で「カード」を選んで「保存」を押します。分割払いは、カードで記録した支出にだけ設定できます。</p>
+      <p class="note">iPhoneでは、金額の下の「確認」も「保存」と同じく、押すとその場で取引が保存されるので、「確認」を押す前に分割払いを選んでください。</p>
+      <p class="steps-lbl">記録する順番</p>
+      <ol class="steps">
+        <li><b class="n">1</b><span>新しい取引で種類は「支出」、金額に<b>分割払いの総額</b>を入れます。「確認」はまだ押しません。</span></li>
+        <li><b class="n">2</b><span>「資産」でそのカードを選ぶと、「分割払い」の行が出ます。</span></li>
+        <li><b class="n">3</b><span>「支払回数を決める」を押して回数を選び、分割払いの画面の「保存」を押します。</span></li>
+        <li><b class="n">4</b><span>取引の画面の「保存」（iPhoneでは「確認」でも可）を押すと、分割払いが設定されます。</span></li>
+      </ol>
+      <ul>
+        <li>分割払いを選ぶ前に「確認」を押して、分割払いなしで保存されたなら、その取引を削除して、最初から記録し直してください。</li>
+        <li>カード代金まで支出として記録すると、分割払いの分がもう一度数えられます。カード代金は <a href="#card-bill">カード代金が口座から引き落とされました</a> のとおり、振替で記録します。</li>
+      </ul>
+      <details class="sub">
+        <summary>利息・手数料がかかる分割払いなら</summary>
+        <div class="subbody"><ul>
+          <li>分割払いの画面に利息・手数料の欄はありません。手数料を含めた総額で設定することもできます。このとき、月ごとの金額がカードの明細と少し違うことがあります。</li>
+          <li>明細と毎月ぴったり合わせたいなら、元の金額だけで分割払いを設定し、手数料は明細を見てその月の支出として別に記録します。</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <div class="ask" data-s="バックアップ 機種変更 データ移行">
+    <h3>ここにない場合は、お問い合わせください</h3>
+    <ul>
+      <li>どんなお金だったか（いつ、だいたいいくら、誰に）と、どう記録してみたかを、メールでお送りください。口座番号・カード番号は書かないでください。
+        <span class="mail">メール：<a href="mailto:easyharubi@gmail.com">easyharubi@gmail.com</a></span></li>
+      <li>アプリからは、「設定」タブの「開発者に意見を送る」でも送れます。返信が必要な場合は、「返信先のメールアドレス」欄にご入力ください。</li>
+      <li>Harubiをまだお使いでない方は、<a href="https://apps.apple.com/app/id6790001483">App Storeのページ</a>をご覧ください。</li>
+    </ul>
+  </div>
+
+  <footer>Harubi · <a href="mailto:easyharubi@gmail.com">サポート（メール）</a> · <a href="https://easyharubi.github.io/">プライバシーポリシー（韓国語・英語）</a></footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  var b = document.querySelector('.L');
+  function cases() { return Array.prototype.slice.call(b.querySelectorAll('details.case')); }
+  function filter(v) {
+    var words = v.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var hits = [], top = [];
+    cases().forEach(function (d) {
+      var head = ((d.getAttribute('data-s') || '') + ' ' + d.querySelector('summary .q').textContent).toLowerCase();
+      var hay = head + ' ' + d.textContent.toLowerCase();
+      var hit = words.every(function (w) { return hay.indexOf(w) !== -1; });
+      d.hidden = !hit;
+      if (hit) hits.push(d);
+      if (hit && words.every(function (w) { return head.indexOf(w) !== -1; })) top.push(d);
+      d.open = false;
+    });
+    if (words.length && top.length === 1) top[0].open = true;
+    else if (words.length && top.length === 0 && hits.length === 1) hits[0].open = true;
+    var ask = b.querySelector('.ask');
+    var askHit = words.length && words.every(function (w) { return (ask.getAttribute('data-s') || '').toLowerCase().indexOf(w) !== -1; });
+    ask.classList.toggle('hit', !!askHit);
+    if (askHit) {
+      hits = [];
+      cases().forEach(function (d) { d.hidden = top.indexOf(d) === -1; d.open = false; if (!d.hidden) hits.push(d); });
+    }
+    b.querySelectorAll('.grp').forEach(function (g) { g.hidden = !g.querySelector('details.case:not([hidden])'); });
+    b.querySelector('.empty').hidden = hits.length !== 0;
+  }
+  function openCase(id, smooth) {
+    if (!id) return false;
+    var d = document.getElementById(id);
+    if (!d || !d.matches('details.case')) return false;
+    if (d.hidden) { b.querySelector('.q').value = ''; filter(''); }
+    d.open = true;
+    d.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    var s = d.querySelector('summary'); if (s) s.focus({ preventScroll: true });
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var sl = a.getAttribute('data-setlang');
+    if (sl) {
+      try { localStorage.setItem('harubi-help-lang', sl); } catch (err) {}
+      if (location.hash.length > 1) { e.preventDefault(); location.href = a.getAttribute('href') + location.hash; }
+      return;
+    }
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) === '#' && href.length > 1 && openCase(href.slice(1), true)) {
+      e.preventDefault();
+      try { history.pushState(null, '', href); } catch (err) {}
+    }
+  });
+  window.addEventListener('hashchange', function () { openCase(location.hash.slice(1), true); });
+  window.addEventListener('popstate', function () { openCase(location.hash.slice(1), false); });
+  b.querySelector('.q').addEventListener('input', function (e) { filter(e.target.value); });
+  if (location.hash.length > 1) openCase(location.hash.slice(1), false);
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "url": "https://easyharubi.github.io/ja/help/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "給料はハルビ家計簿でどう記録すればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "収入として記録します。カテゴリは最初からある「給与」を選びます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "家族への仕送り・生活費は、ハルビ家計簿でどう記録すればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支出として記録します。親や子ども、配偶者など、自分以外の人にお金が渡るので、支出になります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "カード代金の引き落としは、ハルビ家計簿でどう記録すればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "振替（口座からカードへの移動）で記録します。カードで買ったものを一つずつ記録している場合です。買ったものはもう支出に入っているので、カード代金まで支出にすると、同じお金が二度数えられます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "積立・NISAの口座に移したお金は、ハルビ家計簿でどう記録すればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "振替で記録します。自分のお金の置き場所が変わっただけなので、使ったお金としては数えず、どの予算にも入りません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ハルビ家計簿で、くり返しの支出が翌月1日に記録されたのはなぜですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "土・日の分が翌月曜日にずれたためです。「週末なら翌営業日に」がオンのくり返しの支出は、くり返す日が土・日なら翌月曜日に記録されるので、月をまたぐこともあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "先月分を今月1日に払ったとき、ハルビ家計簿でどう記録すればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "遅れたのが一度だけなら、そのままで大丈夫です。Harubiは、お金が出ていった日付で月を分けます。2か月分を合計すれば正しい金額になります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "カードの分割払いで買ったものは、ハルビ家計簿でどう記録すればいいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "毎月、その月の分だけが支出になります。分割払いとして一度記録すれば、買った月に全額が計上されることはありません。"
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harubi — Haushaltsbuch per Kassenbon-Foto, ohne Bankzugang</title>
-<meta name="description" content="Haushaltsbuch-App für iPhone: Kassenbon oder Kontoauszug abfotografieren, Harubi liest Datum, Betrag und Händler direkt auf dem Gerät. Keine Bankverbindung, kein Konto, kein Tracking. Ausgaben und Fixkosten im Blick — kostenlos.">
+<title>Harubi — Haushaltsbuch per Kassenbon-Foto, ohne Bankzugang (iPhone &amp; iPad)</title>
+<meta name="description" content="Kassenbon oder Kontoauszug fotografieren: Harubi liest Datum und Betrag direkt auf dem Gerät. Keine Kontoanbindung, kein Benutzerkonto, kein Abo, keine Werbung.">
 <link rel="canonical" href="https://easyharubi.github.io/de/">
 <link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/">
 <link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/">
@@ -12,10 +12,12 @@
 <link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Harubi — Haushaltsbuch per Kassenbon-Foto, ohne Bankzugang">
-<meta property="og:description" content="Beleg fotografieren, fertig. Texterkennung läuft on-device, ohne Server, ohne Konto, ohne Werbung. Kostenlos.">
+<meta property="og:title" content="Harubi — Haushaltsbuch per Kassenbon-Foto, ohne Bankzugang (iPhone &amp; iPad)">
+<meta property="og:description" content="Kassenbon oder Kontoauszug fotografieren: Harubi liest Datum und Betrag direkt auf dem Gerät. Keine Kontoanbindung, kein Benutzerkonto, kein Abo, keine Werbung.">
 <meta property="og:url" content="https://easyharubi.github.io/de/">
 <meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root {
     color-scheme: light dark;
@@ -79,27 +81,28 @@
 </nav>
 
 <h1>Ein Haushaltsbuch, das beim Kassenbon anfängt — nicht bei Ihren Bankzugangsdaten</h1>
-<p class="lede">Harubi ist eine <strong>Haushaltsbuch-App für das iPhone</strong>. Sie fotografieren einen Beleg, einen Kontoauszug auf dem Bildschirm oder eine Zahlungsbestätigung, und Harubi liest Datum, Betrag und Händler heraus — vollständig auf Ihrem Gerät. Ohne Kontoanbindung, ohne Konto, ohne Werbung.</p>
+<p class="lede">Harubi ist eine <strong>Haushaltsbuch-App für iPhone und iPad</strong>. Sie fotografieren einen Beleg, einen Kontoauszug oder eine Zahlungsbestätigung, und Harubi liest Datum und Betrag auf Ihrem Gerät heraus. Oder Sie tippen eine Zeile als Text ein. Jede Buchung prüfen Sie vor dem Speichern selbst; danach sehen Sie die Summen des Monats nach Kategorien.</p>
 
 <div class="cta">
   <a class="btn" href="https://apps.apple.com/app/id6790001483">Im App Store laden</a>
-  <div class="meta">Nur für iPhone · ab iOS 17 · kostenlos, ohne In-App-Käufe, Abo oder Werbung</div>
+  <div class="meta">Für iPhone und iPad · ab iOS/iPadOS 17 · ohne Werbung, ohne Abo</div>
 </div>
 
-<h2>Ihre Daten bleiben auf Ihrem iPhone</h2>
-<p>Die meisten Finanz-Apps verlangen als Erstes Zugriff auf Ihr Konto. Harubi verlangt gar nichts, weil es nichts gibt, wohin Ihre Daten gehen könnten.</p>
+<h2>Ihre Buchungen bleiben auf Ihrem Gerät</h2>
+<p>Harubi fragt nicht nach Ihren Bankzugangsdaten. Ihre Buchungen werden nur auf Ihrem Gerät gespeichert, nicht auf einem Server.</p>
 <ul>
-  <li><strong>Keine Kontoanbindung, kein Login, kein Benutzerkonto.</strong> Es gibt keine Registrierung, weil es keinen Server gibt, bei dem man sich registrieren könnte.</li>
+  <li><strong>Keine Kontoanbindung, kein Login, kein Benutzerkonto.</strong> Es gibt keine Registrierung und kein Benutzerkonto, das jemand für Sie verwaltet.</li>
   <li><strong>Die Texterkennung läuft on-device</strong> über Apples Vision-Framework. Kein Cloud-OCR-Dienst, kein Upload für die Erkennung, keine externe Schnittstelle.</li>
   <li><strong>Null Analyse-SDKs, null Werbe-SDKs, null Fremdbibliotheken.</strong> Kein Tracking, keine Werbe-ID (IDFA).</li>
   <li>Umsätze, Budgets und Vermögenswerte liegen ausschließlich in der App-Datenbank auf Ihrem Gerät (Apple SwiftData).</li>
-  <li>Ihre Belegfotos werden nach der Erkennung <strong>weder gespeichert noch versendet</strong>.</li>
-  <li>Für den Gerätewechsel teilen Sie selbst eine <strong>JSON-Sicherungsdatei</strong> und stellen sie auf dem neuen iPhone wieder her.</li>
+  <li>Ihre Belegfotos werden nach der Erkennung <strong>weder gespeichert noch versendet</strong> — außer Sie senden ein Bild ausdrücklich als Erkennungsbericht (siehe Häufige Fragen).</li>
+  <li>Für den Gerätewechsel teilen Sie selbst eine <strong>Backup-Datei</strong> und stellen sie auf dem neuen Gerät wieder her (siehe Häufige Fragen).</li>
 </ul>
+<p class="sub">Beim Start prüft die App bei Apple, ob im App Store eine neuere Version vorliegt. Übermittelt werden dabei ausschließlich die Bundle-ID der App sowie Länder- und Sprachkennung — niemals Ihre Buchungen.</p>
 <p class="small">Die Einzelheiten stehen in der <a href="../">Datenschutzerklärung</a>.</p>
 
 <h2>Warum überhaupt fotografieren?</h2>
-<p><strong>Weil Sie die Belege ohnehin schon haben.</strong> Seit 2020 muss Ihnen jedes Geschäft mit elektronischer Kasse einen Beleg aushändigen. Diese Zettel sammeln sich in der Jackentasche und landen ungelesen im Papierkorb — dabei steht auf jedem einzelnen genau das, was ein Haushaltsbuch braucht: Datum, Summe, Händler.</p>
+<p><strong>Weil Sie die Belege ohnehin schon haben.</strong> An der Kasse bekommen Sie meist einen Kassenbon. Diese Zettel sammeln sich in der Jackentasche und landen ungelesen im Papierkorb — dabei steht auf jedem einzelnen genau das, was ein Haushaltsbuch braucht: Datum, Summe, Händler.</p>
 <p><strong>Und weil Bargeld sonst unsichtbar bleibt.</strong> Apps mit Kontoanbindung können Bargeldausgaben systembedingt nicht erfassen: Am Geldautomaten sehen sie „Bargeldauszahlung 100 €“ und danach endet die Spur. Bäcker, Wochenmarkt, Trinkgeld, Kiosk — alles fällt aus der Statistik heraus. Ein abfotografierter Kassenbon schließt genau diese Lücke.</p>
 
 <h2>Drei Arten von Bildern, automatisch unterschieden</h2>
@@ -107,15 +110,15 @@
 <div class="cards">
   <div class="card">
     <h3>Kassenbons</h3>
-    <p>Belege aus Supermarkt, Drogerie und Restaurant. Die Händlernamen der gängigen Ketten — REWE, Edeka, Lidl, Aldi, Kaufland, Penny, Rossmann — werden zuverlässig erkannt, auch wenn darüber ein Werbeslogan steht („Wir lieben Lebensmittel").</p>
+    <p>Belege aus Supermarkt, Drogerie und Restaurant. Den Händlernamen trägt Harubi ein, wenn er lesbar erkannt wird — vor dem Speichern prüfen Sie ihn.</p>
   </div>
   <div class="card">
     <h3>Umsatzlisten</h3>
-    <p>Ein Screenshot der Umsatzübersicht aus Ihrer Banking- oder Kreditkarten-App: Harubi liest viele Buchungen auf einmal.</p>
+    <p>Ein Screenshot der Buchungsübersicht aus einer Banking- oder Kreditkarten-App: Harubi versucht, mehrere Buchungen auf einmal zu lesen. Mit deutschen Banking-Apps ist das noch nicht getestet – prüfen Sie jede Zeile vor dem Speichern.</p>
   </div>
   <div class="card">
     <h3>Zahlungsbestätigungen</h3>
-    <p>Ein Screenshot der Bestätigungsnachricht, die nach einer Kartenzahlung eintrifft — Betrag, Händler und Uhrzeit.</p>
+    <p>Ein Screenshot der Bestätigungsnachricht, die nach einer Kartenzahlung eintrifft — Betrag und Uhrzeit, und der Händler, wenn er lesbar ist.</p>
   </div>
 </div>
 
@@ -145,11 +148,10 @@
 </ul>
 
 <h2>Unterstützte Länder</h2>
-<p>Beleg- und Kontoauszugsformate werden für <strong>Deutschland, die USA, Südkorea, die Philippinen und Japan</strong> erkannt. Die Bedienoberfläche gibt es auf Deutsch, Englisch, Koreanisch und Filipino; als Währungen stehen Euro, US-Dollar, Won und Peso zur Verfügung.</p>
+<p>Beleg- und Kontoauszugsformate werden für <strong>Deutschland, die USA, Südkorea, die Philippinen und Japan</strong> erkannt. Die Bedienoberfläche gibt es auf Deutsch, Englisch, Japanisch und Koreanisch. Als Hauptwährung wählen Sie Euro, US-Dollar, Pfund, Yen, Yuan, Won oder Peso; umgerechnet wird nicht.</p>
 
 <h2>Der Preis</h2>
-<p><strong>Vollständig kostenlos.</strong> Keine In-App-Käufe, kein Abo, keine Werbung, kein Tracking — und keine Funktion, die sich später als kostenpflichtig herausstellt.</p>
-<p class="sub">Beim Start prüft die App bei Apple, ob im App Store eine neuere Version vorliegt. Übermittelt werden dabei ausschließlich die Bundle-ID der App sowie Länder- und Sprachkennung — niemals Ihre Buchungen.</p>
+<p><strong>Keine Werbung, kein Abo, kein Tracking.</strong> Die heutigen Funktionen werden nicht gesperrt.</p>
 
 <div class="cta">
   <a class="btn" href="https://apps.apple.com/app/id6790001483">Im App Store laden</a>
@@ -161,7 +163,7 @@
 <p>Nein. Harubi hat gar keine Funktion dafür. Statt Ihres Kontos liest die App Belege und Screenshots.</p>
 
 <p class="q">Werden meine Belegfotos hochgeladen?</p>
-<p>Nein. Die Erkennung findet auf Ihrem iPhone statt, das Bild wird danach weder gespeichert noch übertragen. Die einzige Ausnahme: Wenn Sie ein falsch erkanntes Bild ausdrücklich an den Entwickler melden möchten, öffnet sich ein vorbereiteter E-Mail-Entwurf, den Sie selbst absenden müssen.</p>
+<p>Nein. Die Erkennung findet auf Ihrem Gerät statt; das Bild wird danach weder gespeichert noch übertragen. Die einzige Ausnahme ist freiwillig: Wenn Sie ein falsch erkanntes Bild melden möchten, öffnet die App ein Formular, und gesendet wird nur, wenn Sie auf „Senden“ tippen. Ein gesendeter Erkennungsbericht gelangt über Google Apps Script (Google LLC) in das Postfach des Entwicklers (siehe <a href="../">Datenschutzerklärung</a>, Abschnitt 3, auf Englisch).</p>
 
 <p class="q">Erfasst Harubi auch Bargeldausgaben?</p>
 <p>Ja, und das ist einer der Hauptgründe für die App. Fotografieren Sie den Kassenbon, und die Barzahlung steht genauso im Haushaltsbuch wie eine Kartenzahlung.</p>
@@ -178,33 +180,55 @@
 <p class="q">Wo werden meine Backups gespeichert?</p>
 <p>Auf diesem Gerät. Die Liste finden Sie unter „Mehr → Verwaltung → Einträge sichern &amp; wiederherstellen“. Wenn Sie Harubi löschen, werden die Backups mit gelöscht. Speichern Sie ein Backup deshalb über „Backup teilen“ in der Dateien-App oder schicken Sie es sich selbst per Mail. Bei Gerätewechsel oder Neuinstallation lässt sich nur eine Datei nutzen, die Sie geteilt haben.</p>
 
-<p class="q">Wie wechsle ich auf ein neues iPhone?</p>
+<p class="q">Wie wechsle ich auf ein neues iPhone oder iPad?</p>
 <p>Nichts wandert von selbst mit — Sie nehmen die Backup-Datei selbst mit. Teilen Sie die Datei auf dem alten iPhone, tippen Sie auf dem neuen in Harubi auf „Wiederherstellen“ und wählen Sie diese Datei; Ihre Einträge sind dann wieder da. Fixkosten und Ratenzahlungen sind enthalten. Fotos und Videos, die an Notizen angehängt sind, dagegen nicht — und beim Wiederherstellen werden die auf dem Gerät vorhandenen Einträge ersetzt.</p>
 
 <p class="q">Gibt es eine Version für iPad oder Apple Watch?</p>
-<p>Derzeit nicht. Harubi läuft nur auf dem iPhone und setzt iOS 17 oder neuer voraus.</p>
+<p>Harubi läuft auch auf dem iPad (ab iPadOS 17), auf dem großen Bildschirm zweispaltig. Die Buchungen werden auf jedem Gerät getrennt gespeichert. Eine Backup-Datei überträgt sie auf ein anderes Gerät, ersetzt dort beim Wiederherstellen aber die vorhandenen Buchungen; zusammengeführt wird nichts. Eine Apple-Watch-App gibt es nicht.</p>
 
-<p class="q">Ist es wirklich kostenlos?</p>
-<p>Ja. Es gibt nichts zu kaufen.</p>
+<p class="q">Kostet die App etwas?</p>
+<p>Der Download kostet nichts, und es gibt weder ein Abo noch Werbung. Was Sie heute nutzen, wird nicht gesperrt. Nur einige künftig neue Funktionen können ein einmaliger Kauf sein.</p>
+
+<p class="q">Kann ich Buchungen aus einer anderen Haushaltsbuch-App übernehmen?</p>
+<p>Nein. Harubi liest nur eigene Backup-Dateien. Frühere Ausgaben können Sie über Belegfotos nachtragen.</p>
 
 <hr>
 <footer>
-  <p><a href="https://apps.apple.com/app/id6790001483">App Store</a> · <a href="../">Datenschutzerklärung</a> · <a href="../support.html">Support</a> · <a href="mailto:mjkong76@gmail.com">mjkong76@gmail.com</a></p>
+  <p><a href="https://apps.apple.com/app/id6790001483">App Store</a> · <a href="../">Datenschutzerklärung</a> · <a href="../support.html">Support</a> · <a href="help/">Hilfe</a> · <a href="mailto:easyharubi@gmail.com">easyharubi@gmail.com</a></p>
   <p>Sprache: <a href="../ko/">한국어</a> · <a href="../en/">English</a> · <strong>Deutsch</strong></p>
   <p>© 2026 Harubi</p>
 </footer>
 
+<!-- author: reserved, pending owner confirmation -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
+  "@type": "MobileApplication",
   "name": "Harubi",
-  "operatingSystem": "iOS 17.0 oder neuer",
-  "applicationCategory": "FinanceApplication",
+  "alternateName": [
+    "하루비 가계부",
+    "ハルビ家計簿"
+  ],
   "url": "https://easyharubi.github.io/de/",
-  "description": "Haushaltsbuch-App für das iPhone: Kassenbons, Umsatzlisten und Zahlungsbestätigungen werden per On-Device-Texterkennung ausgewertet. Ohne Kontoanbindung, ohne Benutzerkonto, ohne Tracking.",
+  "sameAs": [
+    "https://apps.apple.com/de/app/id6790001483"
+  ],
+  "installUrl": "https://apps.apple.com/de/app/id6790001483",
+  "operatingSystem": "iOS 17.0 oder neuer; iPadOS 17.0 oder neuer",
+  "applicationCategory": "FinanceApplication",
   "inLanguage": "de",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  "availableLanguage": [
+    "de",
+    "en",
+    "ja",
+    "ko"
+  ],
+  "description": "Haushaltsbuch-App für iPhone und iPad: Ausgaben per Belegfoto oder als Text erfassen, vor dem Speichern prüfen, Monatssummen nach Kategorien.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -216,15 +240,19 @@
     { "@type": "Question", "name": "Muss ich mein Bankkonto verbinden?",
       "acceptedAnswer": { "@type": "Answer", "text": "Nein. Harubi hat keine Funktion zur Kontoanbindung. Die App liest stattdessen Belege und Screenshots." } },
     { "@type": "Question", "name": "Werden meine Belegfotos hochgeladen?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Texterkennung läuft on-device über Apple Vision; das Bild wird danach weder gespeichert noch übertragen." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Texterkennung läuft on-device über Apple Vision; das Bild wird danach weder gespeichert noch übertragen, außer Sie melden es ausdrücklich an den Entwickler." } },
     { "@type": "Question", "name": "Erfasst Harubi auch Bargeldausgaben?",
       "acceptedAnswer": { "@type": "Answer", "text": "Ja. Fotografieren Sie den Kassenbon, dann wird die Barzahlung genauso erfasst wie eine Kartenzahlung. Apps mit Kontoanbindung können das systembedingt nicht." } },
     { "@type": "Question", "name": "Wo werden meine Backups gespeichert?",
       "acceptedAnswer": { "@type": "Answer", "text": "Auf diesem Gerät. Wenn Sie Harubi löschen, werden die Backups mit gelöscht. Speichern Sie ein Backup über Backup teilen unter Mehr → Verwaltung → Einträge sichern und wiederherstellen in der Dateien-App oder schicken Sie es sich selbst per Mail. Bei Gerätewechsel oder Neuinstallation lässt sich nur eine Datei nutzen, die Sie geteilt haben." } },
-    { "@type": "Question", "name": "Wie wechsle ich auf ein neues iPhone?",
+    { "@type": "Question", "name": "Wie wechsle ich auf ein neues iPhone oder iPad?",
       "acceptedAnswer": { "@type": "Answer", "text": "Nichts wandert von selbst mit. Teilen Sie die Backup-Datei auf dem alten iPhone, tippen Sie auf dem neuen in Harubi auf Wiederherstellen und wählen Sie diese Datei; Ihre Einträge sind dann wieder da. Fixkosten und Ratenzahlungen sind enthalten. Fotos und Videos, die an Notizen angehängt sind, nicht." } },
-    { "@type": "Question", "name": "Ist es wirklich kostenlos?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja. Es gibt keine In-App-Käufe, kein Abo und keine Werbung." } }
+    { "@type": "Question", "name": "Gibt es eine Version für iPad oder Apple Watch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Harubi läuft auch auf dem iPad (ab iPadOS 17), auf dem großen Bildschirm zweispaltig. Die Buchungen werden auf jedem Gerät getrennt gespeichert. Eine Backup-Datei überträgt sie auf ein anderes Gerät, ersetzt dort beim Wiederherstellen aber die vorhandenen Buchungen; zusammengeführt wird nichts. Eine Apple-Watch-App gibt es nicht." } },
+    { "@type": "Question", "name": "Kostet die App etwas?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Der Download kostet nichts, und es gibt weder ein Abo noch Werbung. Was Sie heute nutzen, wird nicht gesperrt. Nur einige künftig neue Funktionen können ein einmaliger Kauf sein." } },
+    { "@type": "Question", "name": "Kann ich Buchungen aus einer anderen Haushaltsbuch-App übernehmen?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nein. Harubi liest nur eigene Backup-Dateien. Frühere Ausgaben können Sie über Belegfotos nachtragen." } }
   ]
 }
 </script>

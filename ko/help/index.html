@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이럴 땐 이렇게 적어요 — 하루비 가계부 도움말</title>
+<meta name="description" content="월급, 카드값, 적금 이체, 주말에 밀린 정기 지출처럼 가계부에 적기 헷갈리는 돈을 하루비 가계부에서 어떻게 적는지 예시로 보여 줍니다.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://easyharubi.github.io/ko/help/">
+<link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/help/">
+<link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/help/">
+<link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/help/">
+<link rel="alternate" hreflang="ja" href="https://easyharubi.github.io/ja/help/">
+<link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/help/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이럴 땐 이렇게 적어요 — 하루비 가계부 도움말">
+<meta property="og:description" content="월급, 카드값, 적금 이체, 주말에 밀린 정기 지출처럼 가계부에 적기 헷갈리는 돈을 하루비 가계부에서 어떻게 적는지 예시로 보여 줍니다.">
+<meta property="og:url" content="https://easyharubi.github.io/ko/help/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* Layout: harubi-site 랜딩과 같은 한 줄 기둥(760px) + 질문 목록, 펼치면 사례 카드 */
+  :root {
+    --bg: #ffffff; --fg: #1c1c1e; --muted: #6b6b72; --line: #e4e4ea;
+    --card: #f7f7f9; --accent: #4f46e5; --accent-ink: #ffffff; --mark: #eeecff;
+    --ok: #0f7b4a; --ok-bg: #e7f6ee; --warn: #9a5b00; --warn-bg: #fff3df;
+    --note-bg: #fffbe6; --note-line: #f0e2a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111114; --fg: #ececef; --muted: #9a9aa2; --line: #2b2b32;
+      --card: #191920; --accent: #7c8cff; --accent-ink: #101015; --mark: #23233a;
+      --ok: #5fd39a; --ok-bg: #16281f; --warn: #f0b45a; --warn-bg: #2c2214;
+      --note-bg: #26230f; --note-line: #4a4320; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111114; --fg: #ececef; --muted: #9a9aa2; --line: #2b2b32;
+    --card: #191920; --accent: #7c8cff; --accent-ink: #101015; --mark: #23233a;
+    --ok: #5fd39a; --ok-bg: #16281f; --warn: #f0b45a; --warn-bg: #2c2214;
+    --note-bg: #26230f; --note-line: #4a4320; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+    color: var(--fg); background: var(--bg); word-break: keep-all; overflow-wrap: anywhere;
+  }
+  [lang="de"], [lang="en"] { word-break: normal; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  [lang="ja"] { word-break: normal; line-break: strict; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; }
+  .wrap {
+    max-width: 760px; margin: 0 auto;
+    padding-block: 24px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  nav { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  nav .brand { color: var(--fg); font-weight: 700; }
+  nav .langs { margin-left: auto; }
+  nav .langs strong { color: var(--fg); }
+  a { color: var(--accent); }
+  h1 { font-size: 30px; line-height: 1.3; margin: 24px 0 8px; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: 13px; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin: 32px 0 8px; }
+  .lede { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .lede a { white-space: nowrap; }
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--card);
+  }
+  .search svg { flex: none; color: var(--muted); }
+  .search input { border: 0; background: transparent; font: inherit; color: var(--fg); flex: 1; min-width: 0; outline: none; }
+  .search input::placeholder { color: var(--muted); }
+  .search:focus-within { border-color: var(--accent); }
+  .empty { color: var(--muted); padding: 14px 4px; margin: 0; }
+
+  /* 질문 접힘 (1층) */
+  details.case { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+  .grp h2 + details.case { border-top: 1px solid var(--line); }
+  details.case > summary {
+    list-style: none; cursor: pointer; padding: 12px 4px; min-height: 48px;
+    display: flex; gap: 12px; align-items: center;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  summary .q { font-weight: 600; flex: 1; min-width: 0; }
+  summary .tag { font-size: 12px; color: var(--muted); text-align: right; max-width: 42%; }
+  details.case > summary::after {
+    content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 4px 0;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); transition: transform .15s ease;
+  }
+  details.case[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+  .ans { padding: 0 4px 20px; }
+  .ans p { margin: 0 0 12px; }
+  .ans ul { margin: 0 0 12px; padding-left: 20px; }
+  .ans li { margin: 4px 0; }
+
+  /* 조건 접힘 (2층 · 한 단계 안쪽, 가벼운 무게) */
+  details.sub { margin: 8px 0 12px; border-left: 3px solid var(--line); padding-left: 12px; }
+  details.sub > summary {
+    list-style: none; cursor: pointer; color: var(--accent); font-weight: 500; font-size: 15px;
+    padding: 8px 0; min-height: 44px; display: flex; gap: 8px; align-items: center;
+  }
+  details.sub > summary::before { content: "▸"; flex: none; transition: transform .15s ease; }
+  details.sub[open] > summary::before { transform: rotate(90deg); }
+  details.sub[open] { border-left-color: var(--accent); }
+  .subbody { padding: 2px 0 4px; }
+
+  .exlbl { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  .ledger {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    padding: 12px 14px; margin: 0 0 14px; font-size: 15px;
+  }
+  .ledger .row { display: flex; justify-content: space-between; gap: 12px; }
+  .ledger .row + .row { margin-top: 4px; }
+  .ledger .k { color: var(--muted); flex: none; }
+  .ledger .v { text-align: right; min-width: 0; }
+  .ledger .amt { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .ledger.one .row { flex-wrap: wrap; }
+  .ledger.one .k { flex: 1 1 auto; color: var(--fg); }
+  .exs { background: var(--card); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  .exs .exlbl { display: inline; margin-right: 4px; }
+
+  .steps-lbl { font-weight: 600; margin: 4px 0 6px; }
+  .steps { display: grid; gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; margin: 0; }
+  .steps b.n {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+    font-size: 13px; display: grid; place-items: center; margin-top: 1px;
+  }
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 4px 0 12px; }
+  .opt { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .opt h3 { font-size: 15px; margin: 0 0 6px; line-height: 1.5; }
+  .opt p { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  .opt p:last-child { margin-bottom: 0; }
+  .note { font-size: 14px; background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 10px; padding: 10px 12px; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  .ask { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .ask h3 { font-size: 18px; margin: 0 0 8px; }
+  .ask ul { margin: 0; padding-left: 20px; }
+  .ask li { margin: 6px 0; }
+  .ask .mail { display: block; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) { details[open] > .ans { animation: fade .18s ease-out; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .cur { font-size: 14px; color: var(--muted); background: var(--card); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; }
+  .ask.hit { border-top-color: var(--accent); }
+  @keyframes fade { from { opacity: .4; } to { opacity: 1; } }
+  @media (max-width: 420px) { h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="L" data-l="ko" lang="ko">
+  <nav>
+    <span class="brand">하루비 가계부</span>
+    <span class="langs"><strong>한국어</strong> · <a href="../../en/help/" data-setlang="en" hreflang="en">English</a> · <a href="../../de/help/" data-setlang="de" hreflang="de">Deutsch</a> · <a href="../../ja/help/" data-setlang="ja" hreflang="ja">日本語</a></span>
+  </nav>
+
+  <h1>이럴 땐 이렇게 적어요</h1>
+  <p class="lede">하루비 가계부 앱에서 헷갈리기 쉬운 돈을 어떻게 적는지 모았어요. <a href="https://apps.apple.com/app/id6790001483">App Store에서 보기</a></p>
+
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="q" type="search" placeholder="예: 월급, 카드값, 할부" aria-label="예: 월급, 카드값, 할부">
+  </label>
+  <p class="empty" hidden>맞는 사례가 없어요. 낱말을 줄여 찾아보거나 <a href="mailto:easyharubi@gmail.com">메일로 물어보기</a></p>
+
+  <section class="grp">
+  <h2>돈이 들어왔어요</h2>
+
+  <details class="case" id="salary" data-case="salary" data-s="월급 급여 월급날 상여 보너스 수입 들어온 돈">
+    <summary><span class="q">월급이 들어왔어요</span><span class="tag">수입</span></summary>
+    <div class="ans">
+      <p>수입으로 적어요. 분류는 처음부터 있는 「급여」를 고르면 돼요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">수입</span></div>
+        <div class="row"><span class="k">분류</span><span class="v">급여</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">2,500,000원</span></div>
+      </div>
+      <ul>
+        <li>매달 같은 날 들어온다면 「설정」 탭의 「정기 수입·지출」에 한 번 등록해 두세요. 그날이 되면, 그 뒤 앱을 열 때 그 날짜로 적혀요.</li>
+        <li>이때 「주말이면 다음 영업일로」는 꺼 둔 채로 두세요. 켜면 주말에 들어온 월급이 다음 월요일로 적혀요.</li>
+        <li>하루비의 한 달은 1일부터 말일까지예요. 25일에 받은 월급은 그 달 수입이에요. 월급날부터 다음 월급날까지를 한 달로 보는 설정은 없어요.</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>돈을 보내거나 옮겼어요</h2>
+
+  <details class="case" id="family" data-case="family" data-s="용돈 생활비 부모님 자녀 가족 송금 계좌이체 모임통장 회비">
+    <summary><span class="q">가족에게 용돈·생활비를 보냈어요</span><span class="tag">지출</span></summary>
+    <div class="ans">
+      <p>지출로 적어요. 내 돈이 다른 사람에게 갔으니 쓴 돈이에요. 하루비의 <b>이체</b>는 내 통장끼리 옮길 때만 써요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">지출</span></div>
+        <div class="row"><span class="k">분류</span><span class="v">가족(직접 만든 지출 분류)</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">100,000원</span></div>
+      </div>
+      <ul>
+        <li>은행 앱에 「계좌이체」라고 나와도 하루비에서는 지출이에요.</li>
+        <li>처음부터 있는 「용돈」 분류는 받은 용돈을 적는 수입 분류라 지출에는 안 나와요. 보낸 돈만 따로 보고 싶다면 「설정」 탭의 「분류 관리」에서 지출 분류를 하나 만들어요.</li>
+      </ul>
+      <details class="sub">
+        <summary>모임통장에 보낸 회비라면</summary>
+        <div class="subbody"><ul>
+          <li>회비도 지출로 적어요. 다만 그 모임통장을 하루비에 등록해 두고 거기서 쓴 돈까지 적는다면, 그때는 이체로 적어요.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+
+  <details class="case" id="card-bill" data-case="card-bill" data-s="카드값 카드 대금 결제일 출금 이중 두 번">
+    <summary><span class="q">카드값이 통장에서 빠져나갔어요</span><span class="tag">이체</span></summary>
+    <div class="ans">
+      <p>카드로 산 것을 하나하나 적고 있다면, 통장에서 카드값을 내는 이체로 적어요. 산 것을 이미 지출로 적었으니, 카드값까지 지출로 적으면 같은 돈이 두 번 세어져요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">이체</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">받는자산</span><span class="v">내 카드</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">640,000원</span></div>
+      </div>
+      <ul>
+        <li>그 카드를 아직 하루비에 등록하지 않았다면, 「자산」 탭 오른쪽 위 「+」를 눌러 이름을 적고 종류를 「카드」로 고른 뒤 「저장」하세요.</li>
+        <li>카드로 산 것은 안 적고 카드값만 적는다면, 카드값을 지출로 적어요. 이때는 한 번만 세어져요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" id="prepay" data-case="prepay" data-s="선결제 즉시결제 카드선결제 미리 결제일 전 선지급">
+    <summary><span class="q">카드값을 결제일 전에 미리 냈어요(선결제)</span><span class="tag">선지급</span></summary>
+    <div class="ans">
+      <p>카드로 산 것을 하나씩 적는다면, 미리 낸 돈은 통장에서 카드값을 내는 이체로 적어요. 카드값 일부든, 산 것 하나(예: 냉장고)의 금액 전부든 같아요.</p>
+      <p>새 거래에서 종류를 「이체」로 고르고, 자산은 돈이 나간 통장, 돈이 가는 곳(받는자산)은 갚는 카드로 골라요. 카드도 앱에서는 자산 목록에 있어요. 이체라 지출 합계는 그대로예요.</p>
+      <p class="exlbl">예) 카드값 300,000원 중 100,000원을 미리 냈다면: 낸 날짜로</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">이체</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">받는자산</span><span class="v">내 카드</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">100,000원</span></div>
+        <div class="row"><span class="k">결제일에 같은 이체로</span><span class="v amt">200,000원</span></div>
+      </div>
+      <ul>
+        <li>결제일에는 통장에서 실제로 빠진 금액만 적어요. 빠진 돈이 없으면 결제일 이체는 적지 않아요. 맞게 적었는지는 그 통장 잔액이 은행 앱 잔액과 같은지로 봐요.</li>
+        <li>이용 기간을 정해 둔 카드는 카드 화면 맨 위 금액이 그 기간에 쓴 금액이라, 미리 내도 줄지 않아요. 잘못 적은 게 아니에요.</li>
+        <li>카드값만 적는다면 미리 낸 금액을 낸 날짜의 지출로 적고, 결제일에는 나머지만 적어요.</li>
+      </ul>
+      <details class="sub">
+        <summary>카드로 산 것 하나의 금액 전부를 냈다면, 이체 대신 「선지급」으로도</summary>
+        <div class="subbody">
+          <ul>
+            <li>이체와 선지급은 둘 중 하나만 해요. 은행 사진에서 그 줄을 이체로 바꿔 넣은 것도 이체예요. 둘 다 하면 통장에서 두 번 빠져요.</li>
+            <li>그 카드 지출을 열어 편집 화면 아래쪽 「선지급」 줄에서 돈을 낸 통장을 고르고 「저장」을 눌러요. 앱에서는 선결제를 「선지급」이라고 불러요. 그러면 그 지출은 카드로 갚을 돈에서 빠지고, 지출 합계는 그대로예요.</li>
+          </ul>
+          <p class="exs"><span class="exlbl">예)</span> 냉장고 890,000원 지출을 열어 「선지급」에서 월급 통장 선택</p>
+          <ul>
+            <li>카드 화면 목록에서 그 지출이 안 보여도 지워진 게 아니에요. 고른 통장의 「입출금 내역」에 카드 이름과 함께 있어요. 다시 고치려면 거기서 그 줄을 누르면 돼요.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="sub">
+        <summary>은행 내역을 사진으로 불러와 적는다면</summary>
+        <div class="subbody"><ul>
+          <li>은행 내역의 「카드선결제」「즉시결제」 같은 줄은 지출로 들어와요. 카드값만 적는다면 그대로 추가하면 돼요.</li>
+          <li>카드로 산 것을 하나씩 적는다면 그대로 추가하면 같은 돈이 두 번 세어져요. 사진을 읽고 나온 목록에서 그 줄을 눌러 종류는 「이체」, 받는자산은 그 카드로 골라 「완료」, 목록 아래 「N건 추가」를 눌러요. 그 지출에 이미 「선지급」을 골랐다면 이 줄은 왼쪽 동그라미를 눌러 빼요.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+
+  <details class="case" id="savings" data-case="savings" data-s="적금 저축 비상금 파킹통장 투자 증권 내 통장">
+    <summary><span class="q">적금·투자 통장으로 돈을 옮겼어요</span><span class="tag">이체</span></summary>
+    <div class="ans">
+      <p>이체로 적어요. 내 돈이 자리만 바꾼 거라 쓴 돈으로 셈하지 않고, 어떤 예산에도 들어가지 않아요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger">
+        <div class="row"><span class="k">종류</span><span class="v">이체</span></div>
+        <div class="row"><span class="k">자산</span><span class="v">월급 통장</span></div>
+        <div class="row"><span class="k">받는자산</span><span class="v">적금 통장</span></div>
+        <div class="row"><span class="k">금액</span><span class="v amt">300,000원</span></div>
+      </div>
+      <ul>
+        <li>나중에 그 통장에서 돈을 쓰면 그때 지출로 적어요.</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>날짜가 달을 넘겼어요</h2>
+
+  <details class="case" id="recurring-weekend" data-case="recurring-weekend" data-s="정기 자동이체 주말 영업일 월요일 다음 달 1일 두 번">
+    <summary><span class="q">정기 지출이 다음 달 1일로 적혔어요</span><span class="tag">날짜</span></summary>
+    <div class="ans">
+      <p>「주말이면 다음 영업일로」를 켜 둔 정기 지출이라 그래요. 반복일이 토·일이면 다음 월요일로 적혀서 달을 넘기기도 해요.</p>
+      <p class="exs"><span class="exlbl">예)</span> 매월 말일에 나가는 정기 지출이라면, 2026년 5월 31일(일) 몫이 6월 1일(월)로 적혀요. 그래서 6월에는 5월 몫과 6월 몫 두 건이 보이고, 5월에는 없어요. 두 달을 합치면 맞아요.</p>
+      <ul>
+        <li>원래 날짜로 적히게 하려면 「설정」 탭의 「정기 수입·지출」에서 그 항목을 열고 「주말이면 다음 영업일로」를 끈 뒤 「저장」을 누르세요. 다음 번부터 원래 날짜로 적혀요.</li>
+        <li>이미 적힌 거래는 그대로예요. 옮기고 싶으면 그 거래를 열어 날짜를 고쳐요.</li>
+        <li>달마다 예산을 맞춰 보고 싶다면 <a href="#last-month">지난달 몫을 이번 달 1일에 냈어요</a> 사례의 두 방법을 쓰면 돼요.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" id="last-month" data-case="last-month" data-s="지난달 월초 1일 늦게 보냄 말일 몫 두 번">
+    <summary><span class="q">지난달 몫을 이번 달 1일에 냈어요</span><span class="tag">날짜</span></summary>
+    <div class="ans">
+      <p>하루비는 돈이 나간 날짜로 달을 나눠요. 한 번만 늦었다면 그대로 두세요. 두 달을 합치면 맞아요.</p>
+      <p class="exs"><span class="exlbl">예)</span> 11월 몫을 12월 1일에 내고 12월 몫도 12월에 냈다면, 12월에는 두 건이 보이고 11월은 그만큼 적어 보여요.</p>
+      <details class="sub">
+        <summary>달마다 예산을 맞춰 보고 싶다면</summary>
+        <div class="subbody">
+          <div class="compare">
+            <div class="opt">
+              <h3>방법 1 · 날짜는 그대로 두고 12월 예산을 올리기</h3>
+              <p>12월 1일로 적어요. 그다음 「통계」 탭의 「예산」에서 12월로 넘기고 「예산설정」을 눌러, 그 분류 줄을 눌러 금액을 올린 뒤 「확인」을 눌러요.</p>
+              <p>다음 달에 지난달 예산을 그대로 가져오면 올린 금액도 같이 따라와요. 그때 다시 줄여 주세요.</p>
+            </div>
+            <div class="opt">
+              <h3>방법 2 · 날짜를 11월 30일로 바꾸기</h3>
+              <p>날짜를 11월 30일로 적고, 내용 칸에 「12/1에 냄」처럼 실제 날짜를 남겨요.</p>
+              <p>지금 잔액은 맞아요. 그 통장의 「입출금 내역」에서 11월 30일~12월 1일 줄의 「잔액」만 은행 내역과 달라 보여요.</p>
+            </div>
+          </div>
+          <p class="note">은행 내역을 사진으로 불러와 적는다면 방법 1을 쓰세요. 날짜를 바꾸면 불러올 때 같은 거래인 줄 몰라요.</p>
+          <p class="small">하루비에는 「몇 월 몫」을 따로 적는 칸이 없어요. 달은 날짜 하나로만 나뉘어요.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>나눠서 내요</h2>
+
+  <details class="case" id="installments" data-case="installments" data-s="할부 무이자 회차 개월 수수료 이자 카드할부 할부수수료 할부이자">
+    <summary><span class="q">카드 할부로 샀어요</span><span class="tag">지출</span></summary>
+    <div class="ans">
+      <p>할부로 한 번만 적으면, 매달 그 달 몫만 지출로 들어가요. 산 달에 전액이 잡히지 않아요.</p>
+      <p class="exlbl">예)</p>
+      <div class="ledger one">
+        <div class="row"><span class="k">1,200,000원 · 12개월</span><span class="v amt">→ 매달 100,000원씩 지출</span></div>
+      </div>
+      <p><b>준비:</b> 그 카드를 아직 하루비에 등록하지 않았다면, 「자산」 탭 오른쪽 위 「+」를 눌러 이름을 적고 종류를 「카드」로 고른 뒤 「저장」하세요. 할부는 카드로 적은 지출에만 걸 수 있어요.</p>
+      <p class="note">아이폰에서는 금액 아래 「확인」을 누르면 바로 저장돼요. 할부를 고르기 전에는 누르지 마세요.</p>
+      <p class="steps-lbl">적는 순서</p>
+      <ol class="steps">
+        <li><b class="n">1</b><span>새 거래에서 종류는 「지출」, 금액에 <b>할부 전체 금액</b>을 넣어요. 「확인」은 아직 누르지 않아요.</span></li>
+        <li><b class="n">2</b><span>「자산」에서 그 카드를 고르면 「할부」 줄이 나와요.</span></li>
+        <li><b class="n">3</b><span>「개월 수 정하기」를 눌러 개월 수를 고르고, 할부 화면의 「저장」을 눌러요.</span></li>
+        <li><b class="n">4</b><span>거래 화면의 「저장」을 눌러요(아이폰은 「확인」도 같아요). 이때 할부가 걸려요.</span></li>
+      </ol>
+      <ul>
+        <li>할부를 고르기 전에 「확인」을 눌러 할부 없이 저장됐다면, 그 거래를 지우고 1단계부터 다시 적어요.</li>
+        <li>카드값까지 지출로 적으면 할부 몫이 한 번 더 세어져요. 카드값은 <a href="#card-bill">카드값이 통장에서 빠져나갔어요</a> 사례처럼 이체로 적어요.</li>
+      </ul>
+      <details class="sub">
+        <summary>이자·수수료가 붙는 할부라면</summary>
+        <div class="subbody"><ul>
+          <li>할부 화면에는 이자·수수료 칸이 없어요. 수수료를 전체 금액에 더해 걸면 돼요. 이때 달마다 금액이 카드 청구서와 조금 다를 수 있어요.</li>
+          <li>청구서와 달마다 똑같이 맞추고 싶다면, 원금으로만 걸고 수수료는 청구서를 보고 그 달 지출로 따로 적어요.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <div class="ask" data-s="백업 기기 변경 기기변경">
+    <h3>여기 없으면 물어보세요</h3>
+    <ul>
+      <li>어떤 돈이었는지(언제, 얼마쯤, 누구에게)와 어떻게 적어 봤는지를 메일로 보내 주세요. 계좌번호·카드번호는 적지 마세요.
+        <span class="mail">메일: <a href="mailto:easyharubi@gmail.com">easyharubi@gmail.com</a></span></li>
+      <li>앱에서는 「설정」 탭 「도움말」 묶음의 「개발자에게 건의하기」로도 보낼 수 있어요. 「답장 받을 메일」 칸을 채우면 답을 받을 수 있어요.</li>
+      <li>하루비가 처음이라면 <a href="https://apps.apple.com/app/id6790001483">App Store에서 보기</a></li>
+    </ul>
+  </div>
+
+  <footer>하루비 가계부 · <a href="mailto:easyharubi@gmail.com">지원(메일)</a> · <a href="https://easyharubi.github.io/">개인정보 처리방침</a></footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  var b = document.querySelector('.L');
+  function cases() { return Array.prototype.slice.call(b.querySelectorAll('details.case')); }
+  function filter(v) {
+    var words = v.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var hits = [], top = [];
+    cases().forEach(function (d) {
+      var head = ((d.getAttribute('data-s') || '') + ' ' + d.querySelector('summary .q').textContent).toLowerCase();
+      var hay = head + ' ' + d.textContent.toLowerCase();
+      var hit = words.every(function (w) { return hay.indexOf(w) !== -1; });
+      d.hidden = !hit;
+      if (hit) hits.push(d);
+      if (hit && words.every(function (w) { return head.indexOf(w) !== -1; })) top.push(d);
+      d.open = false;
+    });
+    if (words.length && top.length === 1) top[0].open = true;
+    else if (words.length && top.length === 0 && hits.length === 1) hits[0].open = true;
+    var ask = b.querySelector('.ask');
+    var askHit = words.length && words.every(function (w) { return (ask.getAttribute('data-s') || '').toLowerCase().indexOf(w) !== -1; });
+    ask.classList.toggle('hit', !!askHit);
+    if (askHit) {
+      hits = [];
+      cases().forEach(function (d) { d.hidden = top.indexOf(d) === -1; d.open = false; if (!d.hidden) hits.push(d); });
+    }
+    b.querySelectorAll('.grp').forEach(function (g) { g.hidden = !g.querySelector('details.case:not([hidden])'); });
+    b.querySelector('.empty').hidden = hits.length !== 0;
+  }
+  function openCase(id, smooth) {
+    if (!id) return false;
+    var d = document.getElementById(id);
+    if (!d || !d.matches('details.case')) return false;
+    if (d.hidden) { b.querySelector('.q').value = ''; filter(''); }
+    d.open = true;
+    d.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    var s = d.querySelector('summary'); if (s) s.focus({ preventScroll: true });
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var sl = a.getAttribute('data-setlang');
+    if (sl) {
+      try { localStorage.setItem('harubi-help-lang', sl); } catch (err) {}
+      if (location.hash.length > 1) { e.preventDefault(); location.href = a.getAttribute('href') + location.hash; }
+      return;
+    }
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) === '#' && href.length > 1 && openCase(href.slice(1), true)) {
+      e.preventDefault();
+      try { history.pushState(null, '', href); } catch (err) {}
+    }
+  });
+  window.addEventListener('hashchange', function () { openCase(location.hash.slice(1), true); });
+  window.addEventListener('popstate', function () { openCase(location.hash.slice(1), false); });
+  b.querySelector('.q').addEventListener('input', function (e) { filter(e.target.value); });
+  if (location.hash.length > 1) openCase(location.hash.slice(1), false);
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "url": "https://easyharubi.github.io/ko/help/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "월급이 들어오면 하루비 가계부에 어떻게 적나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수입으로 적어요. 분류는 처음부터 있는 「급여」를 고르면 돼요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가족에게 보낸 용돈·생활비는 하루비 가계부에 어떻게 적나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지출로 적어요. 내 돈이 다른 사람에게 갔으니 쓴 돈이에요. 하루비의 이체는 내 통장끼리 옮길 때만 써요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "카드값이 통장에서 빠져나가면 하루비 가계부에 어떻게 적나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카드로 산 것을 하나하나 적고 있다면, 통장에서 카드값을 내는 이체로 적어요. 산 것을 이미 지출로 적었으니, 카드값까지 지출로 적으면 같은 돈이 두 번 세어져요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "카드값을 결제일 전에 미리 냈으면(선결제) 하루비 가계부에 어떻게 적나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카드로 산 것을 하나씩 적는다면, 미리 낸 돈은 통장에서 카드값을 내는 이체로 적어요. 카드값 일부든, 산 것 하나(예: 냉장고)의 금액 전부든 같아요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "적금·투자 통장으로 옮긴 돈은 하루비 가계부에 어떻게 적나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이체로 적어요. 내 돈이 자리만 바꾼 거라 쓴 돈으로 셈하지 않고, 어떤 예산에도 들어가지 않아요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "하루비 가계부에서 정기 지출이 다음 달 1일로 적힌 건 왜 그런가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「주말이면 다음 영업일로」를 켜 둔 정기 지출이라 그래요. 반복일이 토·일이면 다음 월요일로 적혀서 달을 넘기기도 해요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지난달 몫을 이번 달 1일에 냈으면 하루비 가계부에 어떻게 적나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "하루비는 돈이 나간 날짜로 달을 나눠요. 한 번만 늦었다면 그대로 두세요. 두 달을 합치면 맞아요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "카드 할부로 산 것은 하루비 가계부에 어떻게 적나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "할부로 한 번만 적으면, 매달 그 달 몫만 지출로 들어가요. 산 달에 전액이 잡히지 않아요."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>

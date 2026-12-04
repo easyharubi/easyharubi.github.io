@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to record it — Harubi Help</title>
+<meta name="description" content="Salary, credit card bills, transfers to savings, installments: how to record the tricky cases in the Harubi budget app, with examples.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://easyharubi.github.io/en/help/">
+<link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/help/">
+<link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/help/">
+<link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/help/">
+<link rel="alternate" hreflang="ja" href="https://easyharubi.github.io/ja/help/">
+<link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/help/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to record it — Harubi Help">
+<meta property="og:description" content="Salary, credit card bills, transfers to savings, installments: how to record the tricky cases in the Harubi budget app, with examples.">
+<meta property="og:url" content="https://easyharubi.github.io/en/help/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* Layout: harubi-site 랜딩과 같은 한 줄 기둥(760px) + 질문 목록, 펼치면 사례 카드 */
+  :root {
+    --bg: #ffffff; --fg: #1c1c1e; --muted: #6b6b72; --line: #e4e4ea;
+    --card: #f7f7f9; --accent: #4f46e5; --accent-ink: #ffffff; --mark: #eeecff;
+    --ok: #0f7b4a; --ok-bg: #e7f6ee; --warn: #9a5b00; --warn-bg: #fff3df;
+    --note-bg: #fffbe6; --note-line: #f0e2a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111114; --fg: #ececef; --muted: #9a9aa2; --line: #2b2b32;
+      --card: #191920; --accent: #7c8cff; --accent-ink: #101015; --mark: #23233a;
+      --ok: #5fd39a; --ok-bg: #16281f; --warn: #f0b45a; --warn-bg: #2c2214;
+      --note-bg: #26230f; --note-line: #4a4320; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111114; --fg: #ececef; --muted: #9a9aa2; --line: #2b2b32;
+    --card: #191920; --accent: #7c8cff; --accent-ink: #101015; --mark: #23233a;
+    --ok: #5fd39a; --ok-bg: #16281f; --warn: #f0b45a; --warn-bg: #2c2214;
+    --note-bg: #26230f; --note-line: #4a4320; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+    color: var(--fg); background: var(--bg); word-break: keep-all; overflow-wrap: anywhere;
+  }
+  [lang="de"], [lang="en"] { word-break: normal; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  [lang="ja"] { word-break: normal; line-break: strict; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; }
+  .wrap {
+    max-width: 760px; margin: 0 auto;
+    padding-block: 24px 72px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  nav { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  nav .brand { color: var(--fg); font-weight: 700; }
+  nav .langs { margin-left: auto; }
+  nav .langs strong { color: var(--fg); }
+  a { color: var(--accent); }
+  h1 { font-size: 30px; line-height: 1.3; margin: 24px 0 8px; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: 13px; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin: 32px 0 8px; }
+  .lede { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .lede a { white-space: nowrap; }
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--card);
+  }
+  .search svg { flex: none; color: var(--muted); }
+  .search input { border: 0; background: transparent; font: inherit; color: var(--fg); flex: 1; min-width: 0; outline: none; }
+  .search input::placeholder { color: var(--muted); }
+  .search:focus-within { border-color: var(--accent); }
+  .empty { color: var(--muted); padding: 14px 4px; margin: 0; }
+
+  /* 질문 접힘 (1층) */
+  details.case { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+  .grp h2 + details.case { border-top: 1px solid var(--line); }
+  details.case > summary {
+    list-style: none; cursor: pointer; padding: 12px 4px; min-height: 48px;
+    display: flex; gap: 12px; align-items: center;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  summary .q { font-weight: 600; flex: 1; min-width: 0; }
+  summary .tag { font-size: 12px; color: var(--muted); text-align: right; max-width: 42%; }
+  details.case > summary::after {
+    content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 4px 0;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(45deg); transition: transform .15s ease;
+  }
+  details.case[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+  .ans { padding: 0 4px 20px; }
+  .ans p { margin: 0 0 12px; }
+  .ans ul { margin: 0 0 12px; padding-left: 20px; }
+  .ans li { margin: 4px 0; }
+
+  /* 조건 접힘 (2층 · 한 단계 안쪽, 가벼운 무게) */
+  details.sub { margin: 8px 0 12px; border-left: 3px solid var(--line); padding-left: 12px; }
+  details.sub > summary {
+    list-style: none; cursor: pointer; color: var(--accent); font-weight: 500; font-size: 15px;
+    padding: 8px 0; min-height: 44px; display: flex; gap: 8px; align-items: center;
+  }
+  details.sub > summary::before { content: "▸"; flex: none; transition: transform .15s ease; }
+  details.sub[open] > summary::before { transform: rotate(90deg); }
+  details.sub[open] { border-left-color: var(--accent); }
+  .subbody { padding: 2px 0 4px; }
+
+  .exlbl { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  .ledger {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    padding: 12px 14px; margin: 0 0 14px; font-size: 15px;
+  }
+  .ledger .row { display: flex; justify-content: space-between; gap: 12px; }
+  .ledger .row + .row { margin-top: 4px; }
+  .ledger .k { color: var(--muted); flex: none; }
+  .ledger .v { text-align: right; min-width: 0; }
+  .ledger .amt { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .ledger.one .row { flex-wrap: wrap; }
+  .ledger.one .k { flex: 1 1 auto; color: var(--fg); }
+  .exs { background: var(--card); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  .exs .exlbl { display: inline; margin-right: 4px; }
+
+  .steps-lbl { font-weight: 600; margin: 4px 0 6px; }
+  .steps { display: grid; gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; margin: 0; }
+  .steps b.n {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+    font-size: 13px; display: grid; place-items: center; margin-top: 1px;
+  }
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 4px 0 12px; }
+  .opt { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .opt h3 { font-size: 15px; margin: 0 0 6px; line-height: 1.5; }
+  .opt p { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+  .opt p:last-child { margin-bottom: 0; }
+  .note { font-size: 14px; background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 10px; padding: 10px 12px; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  .ask { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .ask h3 { font-size: 18px; margin: 0 0 8px; }
+  .ask ul { margin: 0; padding-left: 20px; }
+  .ask li { margin: 6px 0; }
+  .ask .mail { display: block; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) { details[open] > .ans { animation: fade .18s ease-out; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .cur { font-size: 14px; color: var(--muted); background: var(--card); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; }
+  .ask.hit { border-top-color: var(--accent); }
+  @keyframes fade { from { opacity: .4; } to { opacity: 1; } }
+  @media (max-width: 420px) { h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="L" data-l="en" lang="en">
+  <nav>
+    <span class="brand">Harubi</span>
+    <span class="langs"><a href="../../ko/help/" data-setlang="ko" hreflang="ko">한국어</a> · <strong>English</strong> · <a href="../../de/help/" data-setlang="de" hreflang="de">Deutsch</a> · <a href="../../ja/help/" data-setlang="ja" hreflang="ja">日本語</a></span>
+  </nav>
+
+  <h1>How to record it</h1>
+  <p class="lede">Tricky money moments and how to record them in Harubi, a budgeting app. <a href="https://apps.apple.com/app/id6790001483">View on the App Store</a></p>
+  <p class="cur">The amounts in these examples are in dollars. If Harubi shows amounts in "원" (Korean won), open "Primary currency" under the Settings tab, tap "Change", and pick your currency. The numbers you entered stay the same; only the currency symbol changes.</p>
+
+  <label class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input class="q" type="search" placeholder="e.g. paycheck, card bill, installments" aria-label="e.g. paycheck, card bill, installments">
+  </label>
+  <p class="empty" hidden>No match. Try a shorter word, or <a href="mailto:easyharubi@gmail.com">email us</a>.</p>
+
+  <section class="grp">
+  <h2>Money came in</h2>
+
+  <details class="case" id="salary" data-case="salary" data-s="salary paycheck payday income wages">
+    <summary><span class="q">My paycheck came in</span><span class="tag">Income</span></summary>
+    <div class="ans">
+      <p>Record it as income. Use the built-in "Salary" category.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Type</span><span class="v">Income</span></div>
+        <div class="row"><span class="k">Category</span><span class="v">Salary</span></div>
+        <div class="row"><span class="k">Assets</span><span class="v">Checking</span></div>
+        <div class="row"><span class="k">Amount</span><span class="v amt">$2,500.00</span></div>
+      </div>
+      <ul>
+        <li>If you're paid on the same day every month, add it once under the Settings tab, in "Recurring income &amp; expenses". Once that day comes, it's recorded with that date the next time you open the app.</li>
+        <li>Leave "Move weekends to the next business day" off for it. If it's on, a paycheck that falls on a weekend is recorded on the following Monday.</li>
+        <li>A month in Harubi runs from the 1st to the last day. A paycheck on the 28th counts in that month. There's no setting to start the month on payday.</li>
+      </ul>
+      <details class="sub">
+        <summary>If you're paid every two weeks</summary>
+        <div class="subbody"><ul>
+          <li>Recurring items repeat once a month only. Record each paycheck when it comes in.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>I sent or moved money</h2>
+
+  <details class="case" id="family" data-case="family" data-s="allowance family parents kids send money bank transfer group account">
+    <summary><span class="q">I sent money to family</span><span class="tag">Expense</span></summary>
+    <div class="ans">
+      <p>Record it as an expense. The money now belongs to someone else, so it's spent. A Harubi <b>Transfer</b> is only for moving money between your own accounts.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Type</span><span class="v">Expense</span></div>
+        <div class="row"><span class="k">Category</span><span class="v">Family (a category you created)</span></div>
+        <div class="row"><span class="k">Assets</span><span class="v">Checking</span></div>
+        <div class="row"><span class="k">Amount</span><span class="v amt">$200.00</span></div>
+      </div>
+      <ul>
+        <li>Your bank may call it a "transfer", but in Harubi it's an expense.</li>
+        <li>The built-in "Allowance" category is for money you receive (income), so it doesn't appear for expenses. To see money you send on its own, create a spending category under the Settings tab, in "Manage categories".</li>
+      </ul>
+      <details class="sub">
+        <summary>If it went into a shared account</summary>
+        <div class="subbody"><ul>
+          <li>That's an expense too, e.g. a shared account with roommates or friends. If you track that account in Harubi and record what's spent from it, use Transfer instead.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+
+  <details class="case" id="card-bill" data-case="card-bill" data-s="credit card bill payment double counted">
+    <summary><span class="q">My credit card bill was paid from checking</span><span class="tag">Transfer</span></summary>
+    <div class="ans">
+      <p>If you record your card purchases one by one, record the bill as a transfer from checking to the card. The purchases are already expenses; recording the bill as an expense too would count the same money twice.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Type</span><span class="v">Transfer</span></div>
+        <div class="row"><span class="k">Assets</span><span class="v">Checking</span></div>
+        <div class="row"><span class="k">To account</span><span class="v">your credit card</span></div>
+        <div class="row"><span class="k">Amount</span><span class="v amt">$640.00</span></div>
+      </div>
+      <ul>
+        <li>If the card isn't in Harubi yet, tap + at the top right of the Assets tab, enter a name, choose Type "Card" and tap "Save".</li>
+        <li>If you don't record card purchases and only record the bill, record the bill as an expense. Then it's counted once.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" id="savings" data-case="savings" data-s="savings deposit investment brokerage own account move high-yield savings">
+    <summary><span class="q">I moved money to savings or investments</span><span class="tag">Transfer</span></summary>
+    <div class="ans">
+      <p>Record it as a transfer. Your money just changed places, so it isn't spending and doesn't count toward any budget.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger">
+        <div class="row"><span class="k">Type</span><span class="v">Transfer</span></div>
+        <div class="row"><span class="k">Assets</span><span class="v">Checking</span></div>
+        <div class="row"><span class="k">To account</span><span class="v">High-yield savings</span></div>
+        <div class="row"><span class="k">Amount</span><span class="v amt">$300.00</span></div>
+      </div>
+      <ul>
+        <li>When you later spend from that account, that's the expense.</li>
+      </ul>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>The date crossed into another month</h2>
+
+  <details class="case" id="recurring-weekend" data-case="recurring-weekend" data-s="recurring weekend business day Monday next month twice autopay insurance">
+    <summary><span class="q">A recurring expense landed on the 1st of next month</span><span class="tag">Date</span></summary>
+    <div class="ans">
+      <p>This only happens when "Move weekends to the next business day" is on for that item. If the day falls on a Saturday or Sunday, it's recorded on the following Monday – sometimes in the next month.</p>
+      <p class="exs"><span class="exlbl">Example:</span> an insurance payment on the last day of each month. May 31, 2026 is a Sunday, so May's payment is recorded on Monday, June 1. June then shows May's and June's payments, and May shows none. Across both months it adds up.</p>
+      <ul>
+        <li>To keep the original date, open the item under the Settings tab, in "Recurring income &amp; expenses", turn off "Move weekends to the next business day" and tap "Save". From the next occurrence on, it uses the original date.</li>
+        <li>Entries already recorded stay as they are. To move one, open it and change the date.</li>
+        <li>If you want each month's budget to line up, use the two options under <a href="#last-month">I paid last month's bill on the 1st</a>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="case" id="last-month" data-case="last-month" data-s="last month late first of the month end of month twice rent utility bill">
+    <summary><span class="q">I paid last month's bill on the 1st</span><span class="tag">Date</span></summary>
+    <div class="ans">
+      <p>Harubi puts each entry in the month the money actually left. If it was late just once, leave it – across both months it adds up.</p>
+      <p class="exs"><span class="exlbl">Example:</span> November's utility bill went out on Dec 1, and December's also went out in December. December shows two bills and November shows none.</p>
+      <details class="sub">
+        <summary>If you want each month's budget to line up</summary>
+        <div class="subbody">
+          <div class="compare">
+            <div class="opt">
+              <h3>Option 1 · Keep the date, raise December's budget</h3>
+              <p>Record it on Dec 1. Then in the Stats tab, open "Budget", go to December, tap "Budget setup", tap the category row, raise the amount and tap "OK".</p>
+              <p>If you carry over last month's budget next month, the raised amount comes with it, so lower it again.</p>
+            </div>
+            <div class="opt">
+              <h3>Option 2 · Date it Nov 30</h3>
+              <p>Set the date to Nov 30 and note the real day in Details, e.g. "paid Dec 1".</p>
+              <p>Your current balance is right. The only difference is in that account's "Money in and out": the "Balance" on the lines from Nov 30 to Dec 1 won't match your bank statement.</p>
+            </div>
+          </div>
+          <p class="note">If you import bank statements from photos, use Option 1. With a changed date, the import won't recognize it as the same entry.</p>
+          <p class="small">Harubi has no "for which month" field; the month follows the date alone.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <section class="grp">
+  <h2>Paying in installments</h2>
+
+  <details class="case" id="installments" data-case="installments" data-s="installments monthly payments pay over time fees interest installment plan">
+    <summary><span class="q">I bought something in card installments</span><span class="tag">Expense</span></summary>
+    <div class="ans">
+      <p>Record it once as an installment purchase, and each month only that month's payment counts as an expense – not the full price in the month you bought it.</p>
+      <p class="exlbl">Example:</p>
+      <div class="ledger one">
+        <div class="row"><span class="k">a $1,200.00 TV over 12 months</span><span class="v amt">→ $100.00 a month as an expense</span></div>
+      </div>
+      <p><b>Before you start:</b> if the card isn't in Harubi yet, tap + at the top right of the Assets tab, enter a name, choose Type "Card" and tap "Save". Installments only work on expenses paid with a card.</p>
+      <p class="note">On iPhone, "OK" under the amount saves the entry right away. Don't tap it before you've set up the installments.</p>
+      <p class="steps-lbl">Steps</p>
+      <ol class="steps">
+        <li><b class="n">1</b><span>New entry, Type "Expense"; enter the <b>full price</b> as the amount. Don't tap "OK" yet.</span></li>
+        <li><b class="n">2</b><span>In "Assets", pick the card – an "Installments" row appears.</span></li>
+        <li><b class="n">3</b><span>Tap "Set months", choose the number and tap "Save" on the installments screen.</span></li>
+        <li><b class="n">4</b><span>Tap "Save" on the entry (on iPhone, "OK" does the same). The installments start only then.</span></li>
+      </ol>
+      <ul>
+        <li>If you tapped "OK" before setting up installments, the entry was saved without them. Delete it and start again from step 1.</li>
+        <li>If you also record the card bill as an expense, each payment is counted a second time. Record the bill as a transfer, as in <a href="#card-bill">My credit card bill was paid from checking</a>.</li>
+      </ul>
+      <details class="sub">
+        <summary>If there's interest or a fee</summary>
+        <div class="subbody"><ul>
+          <li>There's no field for it. Add the fee to the full price; each monthly amount may then differ slightly from your statement.</li>
+          <li>If you want every month to match your statement, set up the installments with the purchase price only and record the fee as a separate expense each month.</li>
+        </ul></div>
+      </details>
+    </div>
+  </details>
+  </section>
+
+  <div class="ask" data-s="backup new phone">
+    <h3>Not listed? Ask us</h3>
+    <ul>
+      <li>Tell us what the money was (when, roughly how much, to whom) and how you recorded it, and email us. Please don't include account or card numbers.
+        <span class="mail">Email: <a href="mailto:easyharubi@gmail.com">easyharubi@gmail.com</a></span></li>
+      <li>In the app, you can also use "Send feedback" in the Help section of the Settings tab. Fill in "Email for a reply" if you'd like an answer.</li>
+      <li>New to Harubi? <a href="https://apps.apple.com/app/id6790001483">View on the App Store</a></li>
+    </ul>
+  </div>
+
+  <footer>Harubi · <a href="mailto:easyharubi@gmail.com">Support (email)</a> · <a href="https://easyharubi.github.io/">Privacy Policy</a></footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  var b = document.querySelector('.L');
+  function cases() { return Array.prototype.slice.call(b.querySelectorAll('details.case')); }
+  function filter(v) {
+    var words = v.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var hits = [], top = [];
+    cases().forEach(function (d) {
+      var head = ((d.getAttribute('data-s') || '') + ' ' + d.querySelector('summary .q').textContent).toLowerCase();
+      var hay = head + ' ' + d.textContent.toLowerCase();
+      var hit = words.every(function (w) { return hay.indexOf(w) !== -1; });
+      d.hidden = !hit;
+      if (hit) hits.push(d);
+      if (hit && words.every(function (w) { return head.indexOf(w) !== -1; })) top.push(d);
+      d.open = false;
+    });
+    if (words.length && top.length === 1) top[0].open = true;
+    else if (words.length && top.length === 0 && hits.length === 1) hits[0].open = true;
+    var ask = b.querySelector('.ask');
+    var askHit = words.length && words.every(function (w) { return (ask.getAttribute('data-s') || '').toLowerCase().indexOf(w) !== -1; });
+    ask.classList.toggle('hit', !!askHit);
+    if (askHit) {
+      hits = [];
+      cases().forEach(function (d) { d.hidden = top.indexOf(d) === -1; d.open = false; if (!d.hidden) hits.push(d); });
+    }
+    b.querySelectorAll('.grp').forEach(function (g) { g.hidden = !g.querySelector('details.case:not([hidden])'); });
+    b.querySelector('.empty').hidden = hits.length !== 0;
+  }
+  function openCase(id, smooth) {
+    if (!id) return false;
+    var d = document.getElementById(id);
+    if (!d || !d.matches('details.case')) return false;
+    if (d.hidden) { b.querySelector('.q').value = ''; filter(''); }
+    d.open = true;
+    d.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    var s = d.querySelector('summary'); if (s) s.focus({ preventScroll: true });
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    var sl = a.getAttribute('data-setlang');
+    if (sl) {
+      try { localStorage.setItem('harubi-help-lang', sl); } catch (err) {}
+      if (location.hash.length > 1) { e.preventDefault(); location.href = a.getAttribute('href') + location.hash; }
+      return;
+    }
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) === '#' && href.length > 1 && openCase(href.slice(1), true)) {
+      e.preventDefault();
+      try { history.pushState(null, '', href); } catch (err) {}
+    }
+  });
+  window.addEventListener('hashchange', function () { openCase(location.hash.slice(1), true); });
+  window.addEventListener('popstate', function () { openCase(location.hash.slice(1), false); });
+  b.querySelector('.q').addEventListener('input', function (e) { filter(e.target.value); });
+  if (location.hash.length > 1) openCase(location.hash.slice(1), false);
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "url": "https://easyharubi.github.io/en/help/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I record my paycheck in Harubi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Record it as income. Use the built-in \"Salary\" category."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I record money sent to family in Harubi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Record it as an expense. The money now belongs to someone else, so it's spent. A Harubi Transfer is only for moving money between your own accounts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I record a credit card bill paid from checking in Harubi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you record your card purchases one by one, record the bill as a transfer from checking to the card. The purchases are already expenses; recording the bill as an expense too would count the same money twice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I record money moved to savings or investments in Harubi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Record it as a transfer. Your money just changed places, so it isn't spending and doesn't count toward any budget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did a recurring expense land on the 1st of next month in Harubi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This only happens when \"Move weekends to the next business day\" is on for that item. If the day falls on a Saturday or Sunday, it's recorded on the following Monday – sometimes in the next month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I record last month's bill paid on the 1st in Harubi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Harubi puts each entry in the month the money actually left. If it was late just once, leave it – across both months it adds up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I record a card installment purchase in Harubi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Record it once as an installment purchase, and each month only that month's payment counts as an expense – not the full price in the month you bought it."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>

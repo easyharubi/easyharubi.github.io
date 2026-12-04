@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://easyharubi.github.io/ko/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://easyharubi.github.io/en/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/"/>
@@ -19,18 +19,54 @@
   </url>
   <url>
     <loc>https://easyharubi.github.io/de/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/"/>
   </url>
   <url>
+    <loc>https://easyharubi.github.io/ko/help/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/help/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/help/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://easyharubi.github.io/ja/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/help/"/>
+  </url>
+  <url>
+    <loc>https://easyharubi.github.io/en/help/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/help/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/help/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://easyharubi.github.io/ja/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/help/"/>
+  </url>
+  <url>
+    <loc>https://easyharubi.github.io/de/help/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/help/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/help/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://easyharubi.github.io/ja/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/help/"/>
+  </url>
+  <url>
+    <loc>https://easyharubi.github.io/ja/help/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://easyharubi.github.io/ko/help/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://easyharubi.github.io/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://easyharubi.github.io/de/help/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://easyharubi.github.io/ja/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://easyharubi.github.io/en/help/"/>
+  </url>
+  <url>
     <loc>https://easyharubi.github.io/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://easyharubi.github.io/support.html</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>

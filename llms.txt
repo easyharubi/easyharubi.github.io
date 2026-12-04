@@ -1,0 +1,36 @@
+# Harubi (하루비 가계부 / ハルビ家計簿)
+
+> Harubi is a budget app for iPhone and iPad (iOS / iPadOS 17 or later). You photograph a receipt or a bank statement, or type a short line of text, and Harubi fills in the date and amount. Text in photos is read on the device, and you check every entry before it is saved.
+
+## Facts
+
+- Platforms: iPhone and iPad, iOS / iPadOS 17 or later.
+- Price: free to download, no subscription, no ads. Features you use today will not be locked; some features added in future may be a one-time purchase.
+- No bank connection. No account or sign-up.
+- Text recognition runs on the device (Apple Vision). There is no recognition server.
+- Transaction records are stored on the device. Only feedback or a recognition report that you choose to send reaches the developer.
+- App languages: Korean, English, German, Japanese.
+- Receipt formats: South Korea, United States, Germany, Philippines, Japan.
+- Bank and card app screenshots and card approval text messages have been tested with Korean apps; not yet with US or German apps.
+- One-line text entry is available when the app is in Korean, German or Japanese.
+- Backup: a JSON file that you share and restore yourself.
+
+## What Harubi does not do
+
+- No sync between devices. iPhone and iPad keep separate records; restoring a backup replaces the records on that device and does not merge them.
+- No shared or family ledger.
+- No import from other budgeting apps. No CSV or Excel export (JSON backup only).
+- No widgets and no Apple Watch app.
+- No exchange-rate conversion.
+
+## Links
+
+- App Store: https://apps.apple.com/app/id6790001483
+- Korean: https://easyharubi.github.io/ko/
+- English: https://easyharubi.github.io/en/
+- German: https://easyharubi.github.io/de/
+- Help, Korean: https://easyharubi.github.io/ko/help/
+- Help, English: https://easyharubi.github.io/en/help/
+- Help, German: https://easyharubi.github.io/de/help/
+- Help, Japanese: https://easyharubi.github.io/ja/help/
+- Privacy policy: https://easyharubi.github.io/
