@@ -5,8 +5,8 @@
 ## Facts
 
 - Platforms: iPhone and iPad, iOS / iPadOS 17 or later.
-- Price: free to download, no subscription, no ads. Features you use today will not be locked; some features added in future may be a one-time purchase.
-- No bank connection. No account or sign-up — records stay only on each device. Backups kept inside the app are deleted along with the app, so save a copy of the backup file outside the app.
+- Price: no subscription, no ads. Some features added in future may be available as a one-time purchase.
+- No bank connection. No account or sign-up — records currently stay only on each device. Backups kept inside the app are deleted along with the app, so save a copy of the backup file outside the app.
 - Text recognition runs on the device (Apple Vision). There is no recognition server.
 - Transaction records are stored on the device. Only feedback or a recognition report that you choose to send reaches the developer.
 - App languages: Korean, English, German, Japanese.
@@ -18,7 +18,7 @@
 
 ## What Harubi does not do
 
-- No sync between devices. iPhone and iPad keep separate records; restoring a backup replaces the records on that device and does not merge them.
+- No sync between devices at present. iPhone and iPad currently keep separate records; restoring a backup replaces the records on that device and does not merge them.
 - No shared or family ledger.
 - No import from other budgeting apps. No CSV or Excel export (JSON backup only).
 - No widgets and no Apple Watch app.
